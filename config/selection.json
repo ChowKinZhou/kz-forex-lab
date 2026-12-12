@@ -1,0 +1,20 @@
+{
+ "lb": 42,
+ "fams": [
+  "BOSFVG",
+  "SQZ",
+  "FADE"
+ ],
+ "rrs": [
+  1.5
+ ],
+ "min_n": 13,
+ "min_pf": 1.88,
+ "min_avgR": 0.374,
+ "tfs": [
+  "M5",
+  "M10",
+  "M15"
+ ],
+ "note": "Frozen by Optuna (TPE, 150 trials, seed 42) on Sep 1 - Oct 31 2026 data only; evaluated out-of-sample Nov 1 - Dec 8 2026."
+}

@@ -1,0 +1,33 @@
+name: market_scan
+# Free-tier cron: GitHub runs */10 with 5-15 min jitter (minimum 5 min). The script exits in <1 s outside
+# MYT 08:00-24:00 Mon-Fri when nothing is open. For bar-close latency use daemon.py instead (see README).
+on:
+  schedule:
+    - cron: "*/10 * * * 1-5"
+  workflow_dispatch: {}
+concurrency: { group: scan, cancel-in-progress: false }
+permissions:
+  contents: write
+  issues: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: scan
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          ALERT_VIA_ISSUE: ${{ vars.ALERT_VIA_ISSUE }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scanner.py
+      - name: commit state
+        run: |
+          git config user.name kz-gh-bot && git config user.email kz-gh-bot@users.noreply.github.com
+          git add state data/candles || true
+          git diff --cached --quiet || (git commit -qm "scan: state" && git push -q)

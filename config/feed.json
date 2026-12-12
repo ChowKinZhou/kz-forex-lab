@@ -1,0 +1,8 @@
+{
+ "basis": {
+  "GOLD": -24.97,
+  "NSDQ100": -36.5
+ },
+ "note": "additive basis to map Yahoo futures (GC=F/NQ=F) onto eToro GOLD/NSDQ100; calibrate from a live eToro quote",
+ "calibratedAt": "2026-12-12 (median eToro-minus-Yahoo close over 329 overlapping M5 bars, Dec 2-8 2026)"
+}
