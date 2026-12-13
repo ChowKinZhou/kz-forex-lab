@@ -27,6 +27,7 @@ jobs:
           git add reports config data/candles || true
           git diff --cached --quiet || (git commit -qm "daily review" && git push -q)
       - name: drift alert issue
-        env: { GH_TOKEN: ${{ secrets.GITHUB_TOKEN }} }
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -s reports/drift.flag ]; then gh issue create --title "KZ-GH drift $(date -u +%F)" --body-file reports/latest.md || true; fi
