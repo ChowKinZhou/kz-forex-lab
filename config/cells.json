@@ -1,5 +1,5 @@
 {
- "selectedAt": "2026-12-08T17:25:00+08:00",
+ "selectedAt": "2026-12-14T12:15:00+08:00",
  "rule": {
   "lb": 42,
   "fams": [
@@ -29,68 +29,32 @@
    "session": "ny",
    "rr": 1.5,
    "trainN": 14,
-   "trainR": 7.01,
-   "trainPf": 2.46,
+   "trainR": 6.0,
+   "trainPf": 2.03,
    "exit": {}
   },
   {
-   "variant": "BOSFVG_L5_none",
+   "variant": "BOSFVG_L3_none",
    "fam": "BOSFVG",
    "sym": "GBPUSD",
    "tf": "M10",
    "session": "ny",
    "rr": 1.5,
-   "trainN": 14,
-   "trainR": 7.75,
-   "trainPf": 3.81,
+   "trainN": 18,
+   "trainR": 10.8,
+   "trainPf": 3.93,
    "exit": {}
   },
   {
    "variant": "BOSFVG_L2_with",
    "fam": "BOSFVG",
-   "sym": "NSDQ100",
-   "tf": "M5",
-   "session": "ny",
-   "rr": 1.5,
-   "trainN": 14,
-   "trainR": 6.0,
-   "trainPf": 2.48,
-   "exit": {}
-  },
-  {
-   "variant": "BOSFVG_L3_none",
-   "fam": "BOSFVG",
    "sym": "GOLD",
    "tf": "M5",
    "session": "asia",
    "rr": 1.5,
-   "trainN": 93,
-   "trainR": 36.44,
-   "trainPf": 1.96,
-   "exit": {}
-  },
-  {
-   "variant": "BOSFVG_L5_none",
-   "fam": "BOSFVG",
-   "sym": "GBPJPY",
-   "tf": "M5",
-   "session": "ny",
-   "rr": 1.5,
-   "trainN": 17,
-   "trainR": 8.0,
-   "trainPf": 2.6,
-   "exit": {}
-  },
-  {
-   "variant": "BOSFVG_L3_none",
-   "fam": "BOSFVG",
-   "sym": "USDJPY",
-   "tf": "M10",
-   "session": "london",
-   "rr": 1.5,
-   "trainN": 31,
-   "trainR": 15.49,
-   "trainPf": 2.03,
+   "trainN": 57,
+   "trainR": 22.75,
+   "trainPf": 2.06,
    "exit": {}
   },
   {
@@ -100,9 +64,21 @@
    "tf": "M5",
    "session": "london",
    "rr": 1.5,
-   "trainN": 52,
-   "trainR": 24.56,
-   "trainPf": 2.24,
+   "trainN": 48,
+   "trainR": 25.53,
+   "trainPf": 2.85,
+   "exit": {}
+  },
+  {
+   "variant": "BOSFVG_L3_with",
+   "fam": "BOSFVG",
+   "sym": "USDJPY",
+   "tf": "M10",
+   "session": "london",
+   "rr": 1.5,
+   "trainN": 17,
+   "trainR": 10.5,
+   "trainPf": 2.98,
    "exit": {}
   },
   {
@@ -112,33 +88,21 @@
    "tf": "M15",
    "session": "london",
    "rr": 1.5,
-   "trainN": 15,
-   "trainR": 8.46,
-   "trainPf": 2.73,
+   "trainN": 16,
+   "trainR": 7.64,
+   "trainPf": 2.18,
    "exit": {}
   },
   {
    "variant": "BOSFVG_L5_with",
    "fam": "BOSFVG",
-   "sym": "GBPUSD",
-   "tf": "M5",
-   "session": "ny",
+   "sym": "GBPJPY",
+   "tf": "M15",
+   "session": "asia",
    "rr": 1.5,
-   "trainN": 15,
-   "trainR": 8.45,
-   "trainPf": 2.34,
-   "exit": {}
-  },
-  {
-   "variant": "BOSFVG_L5_with",
-   "fam": "BOSFVG",
-   "sym": "GOLD",
-   "tf": "M10",
-   "session": "london",
-   "rr": 1.5,
-   "trainN": 19,
-   "trainR": 12.54,
-   "trainPf": 2.75,
+   "trainN": 28,
+   "trainR": 11.05,
+   "trainPf": 1.97,
    "exit": {}
   },
   {
@@ -148,9 +112,9 @@
    "tf": "M5",
    "session": "asia",
    "rr": 1.5,
-   "trainN": 15,
-   "trainR": 7.91,
-   "trainPf": 3.92,
+   "trainN": 17,
+   "trainR": 10.19,
+   "trainPf": 5.04,
    "exit": {}
   }
  ]
