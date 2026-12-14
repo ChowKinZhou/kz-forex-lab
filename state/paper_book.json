@@ -1,0 +1,39 @@
+{
+ "open": [
+  {
+   "strat": "BOSFVG_L3_none",
+   "iid": 18,
+   "sym": "GOLD",
+   "tf": "M5",
+   "dir": -1,
+   "T": 1797220800.0,
+   "entry": 3700.229951171875,
+   "sl": 3705.415922509889,
+   "tp": 3692.450994164855,
+   "rr": 1.5,
+   "riskUsd": 1.6447548985668148,
+   "session": "asia",
+   "atr": 4.585971338013513,
+   "fam": "BOSFVG",
+   "openT": 1797220860.0,
+   "cell": {
+    "variant": "BOSFVG_L3_none",
+    "fam": "BOSFVG",
+    "sym": "GOLD",
+    "tf": "M5",
+    "session": "asia",
+    "rr": 1.5,
+    "trainN": 93,
+    "trainR": 36.44,
+    "trainPf": 1.96,
+    "exit": {}
+   },
+   "exitRule": {}
+  }
+ ],
+ "closed": [],
+ "lastScanT": 1797221700.0,
+ "cooldown": {
+  "BOSFVG_L3_none|18|M5|-1": 1797220860.0
+ }
+}
