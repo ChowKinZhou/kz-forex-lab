@@ -1,9 +1,9 @@
 name: market_scan
-# Free-tier cron: GitHub runs */10 with 5-15 min jitter (minimum 5 min). The script exits in <1 s outside
+# Free-tier cron: GitHub runs 3-59/10 with 5-15 min jitter (minimum 5 min). The script exits in <1 s outside
 # MYT 08:00-24:00 Mon-Fri when nothing is open. For bar-close latency use daemon.py instead (see README).
 on:
   schedule:
-    - cron: "*/10 * * * 1-5"
+    - cron: "3-59/10 * * * 1-5"
   workflow_dispatch: {}
 concurrency: { group: scan, cancel-in-progress: false }
 permissions:

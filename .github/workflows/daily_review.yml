@@ -1,8 +1,8 @@
 name: daily_review
-# 00:00 UTC = 08:00 MYT daily; Mondays also re-select the strategy cells for the week.
+# 00:17 UTC = 08:17 MYT daily; Mondays also re-select the strategy cells for the week.
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "17 0 * * *"
   workflow_dispatch: {}
 permissions:
   contents: write
