@@ -1,36 +1,5 @@
 {
- "open": [
-  {
-   "strat": "BOSFVG_L2_none",
-   "iid": 11,
-   "sym": "GBPJPY",
-   "tf": "M10",
-   "dir": -1,
-   "T": 1797514800.0,
-   "entry": 205.96099853515625,
-   "sl": 206.21866635124576,
-   "tp": 205.574496811022,
-   "rr": 1.5,
-   "riskUsd": 1.3491174966669444,
-   "session": "ny",
-   "atr": 0.2320678160895075,
-   "fam": "BOSFVG",
-   "openT": 1797514860.0,
-   "cell": {
-    "variant": "BOSFVG_L2_none",
-    "fam": "BOSFVG",
-    "sym": "GBPJPY",
-    "tf": "M10",
-    "session": "ny",
-    "rr": 1.5,
-    "trainN": 14,
-    "trainR": 6.0,
-    "trainPf": 2.03,
-    "exit": {}
-   },
-   "exitRule": {}
-  }
- ],
+ "open": [],
  "closed": [
   {
    "strat": "BOSFVG_L3_none",
@@ -847,9 +816,77 @@
    "usd": -0.6967218646980665,
    "exit": "SL",
    "closeT": 1797496800.0
+  },
+  {
+   "strat": "BOSFVG_L2_none",
+   "iid": 11,
+   "sym": "GBPJPY",
+   "tf": "M10",
+   "dir": -1,
+   "T": 1797514800.0,
+   "entry": 205.96099853515625,
+   "sl": 206.21866635124576,
+   "tp": 205.574496811022,
+   "rr": 1.5,
+   "riskUsd": 1.3491174966669444,
+   "session": "ny",
+   "atr": 0.2320678160895075,
+   "fam": "BOSFVG",
+   "openT": 1797514860.0,
+   "cell": {
+    "variant": "BOSFVG_L2_none",
+    "fam": "BOSFVG",
+    "sym": "GBPJPY",
+    "tf": "M10",
+    "session": "ny",
+    "rr": 1.5,
+    "trainN": 14,
+    "trainR": 6.0,
+    "trainPf": 2.03,
+    "exit": {}
+   },
+   "exitRule": {},
+   "R": 1.5,
+   "usd": 2.0236762450004164,
+   "exit": "TP",
+   "closeT": 1797516300.0
+  },
+  {
+   "strat": "BOSFVG_L2_none",
+   "iid": 11,
+   "sym": "GBPJPY",
+   "tf": "M10",
+   "dir": -1,
+   "T": 1797517200.0,
+   "entry": 205.61399841308594,
+   "sl": 205.86997718915504,
+   "tp": 205.2300302489823,
+   "rr": 1.5,
+   "riskUsd": 1.3429515018935771,
+   "session": "ny",
+   "atr": 0.23037877606908894,
+   "fam": "BOSFVG",
+   "openT": 1797517260.0,
+   "cell": {
+    "variant": "BOSFVG_L2_none",
+    "fam": "BOSFVG",
+    "sym": "GBPJPY",
+    "tf": "M10",
+    "session": "ny",
+    "rr": 1.5,
+    "trainN": 14,
+    "trainR": 6.0,
+    "trainPf": 2.03,
+    "exit": {}
+   },
+   "exitRule": {},
+   "R": -1.0,
+   "usd": -1.3429515018935771,
+   "exit": "SL",
+   "closeT": 1797522900.0
   }
  ],
- "lastScanT": 1797515400.0,
+ "lastScanT": 1797533100.0,
  "cooldown": {
   "BOSFVG_L3_none|18|M5|-1": 1797220860.0,
   "BOSFVG_L3_none|2|M10|1": 1797432660.0,
@@ -860,7 +897,7 @@
   "BOSFVG_L2_with|18|M5|1": 1797309360.0,
   "BOSFVG_L2_with|18|M5|-1": 1797401160.0,
   "SQZ_n6_notagainst|18|M5|1": 1797311160.0,
-  "BOSFVG_L2_none|11|M10|-1": 1797514860.0,
+  "BOSFVG_L2_none|11|M10|-1": 1797517260.0,
   "BOSFVG_L3_with|5|M5|-1": 1797511860.0
  }
 }
