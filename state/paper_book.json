@@ -1,5 +1,36 @@
 {
- "open": [],
+ "open": [
+  {
+   "strat": "BOSFVG_L2_none",
+   "iid": 11,
+   "sym": "GBPJPY",
+   "tf": "M10",
+   "dir": 1,
+   "T": 1797601200.0,
+   "entry": 206.90239829101563,
+   "sl": 206.65366401599047,
+   "tp": 207.27549970355335,
+   "rr": 1.5,
+   "riskUsd": 1.2997910042212875,
+   "session": "ny",
+   "atr": 0.12336350220461317,
+   "fam": "BOSFVG",
+   "openT": 1797601260.0,
+   "cell": {
+    "variant": "BOSFVG_L2_none",
+    "fam": "BOSFVG",
+    "sym": "GBPJPY",
+    "tf": "M10",
+    "session": "ny",
+    "rr": 1.5,
+    "trainN": 14,
+    "trainR": 6.0,
+    "trainPf": 2.03,
+    "exit": {}
+   },
+   "exitRule": {}
+  }
+ ],
  "closed": [
   {
    "strat": "BOSFVG_L3_none",
@@ -986,20 +1017,55 @@
    "usd": -1.4048807253861897,
    "exit": "SL",
    "closeT": 1797571500.0
+  },
+  {
+   "strat": "BOSFVG_L5_none",
+   "iid": 11,
+   "sym": "GBPJPY",
+   "tf": "M15",
+   "dir": -1,
+   "T": 1797583500.0,
+   "entry": 206.23300170898438,
+   "sl": 206.46069902848652,
+   "tp": 205.89145572973115,
+   "rr": 1.5,
+   "riskUsd": 1.2019287664529212,
+   "session": "london",
+   "atr": 0.20209731950213097,
+   "fam": "BOSFVG",
+   "openT": 1797583560.0,
+   "cell": {
+    "variant": "BOSFVG_L5_none",
+    "fam": "BOSFVG",
+    "sym": "GBPJPY",
+    "tf": "M15",
+    "session": "london",
+    "rr": 1.5,
+    "trainN": 16,
+    "trainR": 7.64,
+    "trainPf": 2.18,
+    "exit": {}
+   },
+   "exitRule": {},
+   "R": -1.0,
+   "usd": -1.2019287664529212,
+   "exit": "SL",
+   "closeT": 1797587100.0
   }
  ],
- "lastScanT": 1797578700.0,
+ "lastScanT": 1797603300.0,
  "cooldown": {
   "BOSFVG_L3_none|18|M5|-1": 1797220860.0,
   "BOSFVG_L3_none|2|M10|1": 1797432660.0,
   "BOSFVG_L3_with|5|M5|1": 1797408360.0,
   "BOSFVG_L3_with|5|M10|1": 1797249060.0,
   "BOSFVG_L5_none|11|M15|1": 1797245160.0,
-  "BOSFVG_L5_none|11|M15|-1": 1797495360.0,
+  "BOSFVG_L5_none|11|M15|-1": 1797583560.0,
   "BOSFVG_L2_with|18|M5|1": 1797309360.0,
   "BOSFVG_L2_with|18|M5|-1": 1797567660.0,
   "SQZ_n6_notagainst|18|M5|1": 1797555660.0,
   "BOSFVG_L2_none|11|M10|-1": 1797517260.0,
-  "BOSFVG_L3_with|5|M5|-1": 1797511860.0
+  "BOSFVG_L3_with|5|M5|-1": 1797511860.0,
+  "BOSFVG_L2_none|11|M10|1": 1797601260.0
  }
 }
