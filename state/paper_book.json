@@ -1,36 +1,5 @@
 {
- "open": [
-  {
-   "strat": "BOSFVG_L2_none",
-   "iid": 11,
-   "sym": "GBPJPY",
-   "tf": "M10",
-   "dir": 1,
-   "T": 1797601200.0,
-   "entry": 206.90239829101563,
-   "sl": 206.65366401599047,
-   "tp": 207.27549970355335,
-   "rr": 1.5,
-   "riskUsd": 1.2997910042212875,
-   "session": "ny",
-   "atr": 0.12336350220461317,
-   "fam": "BOSFVG",
-   "openT": 1797601260.0,
-   "cell": {
-    "variant": "BOSFVG_L2_none",
-    "fam": "BOSFVG",
-    "sym": "GBPJPY",
-    "tf": "M10",
-    "session": "ny",
-    "rr": 1.5,
-    "trainN": 14,
-    "trainR": 6.0,
-    "trainPf": 2.03,
-    "exit": {}
-   },
-   "exitRule": {}
-  }
- ],
+ "open": [],
  "closed": [
   {
    "strat": "BOSFVG_L3_none",
@@ -1051,9 +1020,43 @@
    "usd": -1.2019287664529212,
    "exit": "SL",
    "closeT": 1797587100.0
+  },
+  {
+   "strat": "BOSFVG_L2_none",
+   "iid": 11,
+   "sym": "GBPJPY",
+   "tf": "M10",
+   "dir": 1,
+   "T": 1797601200.0,
+   "entry": 206.90239829101563,
+   "sl": 206.65366401599047,
+   "tp": 207.27549970355335,
+   "rr": 1.5,
+   "riskUsd": 1.2997910042212875,
+   "session": "ny",
+   "atr": 0.12336350220461317,
+   "fam": "BOSFVG",
+   "openT": 1797601260.0,
+   "cell": {
+    "variant": "BOSFVG_L2_none",
+    "fam": "BOSFVG",
+    "sym": "GBPJPY",
+    "tf": "M10",
+    "session": "ny",
+    "rr": 1.5,
+    "trainN": 14,
+    "trainR": 6.0,
+    "trainPf": 2.03,
+    "exit": {}
+   },
+   "exitRule": {},
+   "R": -1.0,
+   "usd": -1.2997910042212875,
+   "exit": "SL",
+   "closeT": 1797604500.0
   }
  ],
- "lastScanT": 1797603300.0,
+ "lastScanT": 1797620700.0,
  "cooldown": {
   "BOSFVG_L3_none|18|M5|-1": 1797220860.0,
   "BOSFVG_L3_none|2|M10|1": 1797432660.0,
