@@ -1,5 +1,5 @@
 {
- "selectedAt": "2026-12-14T12:15:00+08:00",
+ "selectedAt": "2026-12-21T13:30:00+08:00",
  "rule": {
   "lb": 42,
   "fams": [
@@ -22,18 +22,6 @@
  },
  "cells": [
   {
-   "variant": "BOSFVG_L2_none",
-   "fam": "BOSFVG",
-   "sym": "GBPJPY",
-   "tf": "M10",
-   "session": "ny",
-   "rr": 1.5,
-   "trainN": 14,
-   "trainR": 6.0,
-   "trainPf": 2.03,
-   "exit": {}
-  },
-  {
    "variant": "BOSFVG_L3_none",
    "fam": "BOSFVG",
    "sym": "GBPUSD",
@@ -41,20 +29,8 @@
    "session": "ny",
    "rr": 1.5,
    "trainN": 18,
-   "trainR": 10.8,
-   "trainPf": 3.93,
-   "exit": {}
-  },
-  {
-   "variant": "BOSFVG_L2_with",
-   "fam": "BOSFVG",
-   "sym": "GOLD",
-   "tf": "M5",
-   "session": "asia",
-   "rr": 1.5,
-   "trainN": 57,
-   "trainR": 22.75,
-   "trainPf": 2.06,
+   "trainR": 11.66,
+   "trainPf": 3.89,
    "exit": {}
   },
   {
@@ -64,9 +40,9 @@
    "tf": "M5",
    "session": "london",
    "rr": 1.5,
-   "trainN": 48,
-   "trainR": 25.53,
-   "trainPf": 2.85,
+   "trainN": 46,
+   "trainR": 21.6,
+   "trainPf": 2.65,
    "exit": {}
   },
   {
@@ -76,21 +52,45 @@
    "tf": "M10",
    "session": "london",
    "rr": 1.5,
-   "trainN": 17,
-   "trainR": 10.5,
-   "trainPf": 2.98,
+   "trainN": 20,
+   "trainR": 10.51,
+   "trainPf": 2.64,
    "exit": {}
   },
   {
-   "variant": "BOSFVG_L5_none",
+   "variant": "BOSFVG_L3_with",
    "fam": "BOSFVG",
    "sym": "GBPJPY",
    "tf": "M15",
    "session": "london",
    "rr": 1.5,
-   "trainN": 16,
-   "trainR": 7.64,
-   "trainPf": 2.18,
+   "trainN": 14,
+   "trainR": 6.96,
+   "trainPf": 2.06,
+   "exit": {}
+  },
+  {
+   "variant": "BOSFVG_L5_none",
+   "fam": "BOSFVG",
+   "sym": "NSDQ100",
+   "tf": "M15",
+   "session": "london",
+   "rr": 1.5,
+   "trainN": 15,
+   "trainR": 7.5,
+   "trainPf": 1.89,
+   "exit": {}
+  },
+  {
+   "variant": "BOSFVG_L5_with",
+   "fam": "BOSFVG",
+   "sym": "GOLD",
+   "tf": "M10",
+   "session": "london",
+   "rr": 1.5,
+   "trainN": 19,
+   "trainR": 8.5,
+   "trainPf": 2.02,
    "exit": {}
   },
   {
@@ -100,9 +100,9 @@
    "tf": "M15",
    "session": "asia",
    "rr": 1.5,
-   "trainN": 28,
-   "trainR": 11.05,
-   "trainPf": 1.97,
+   "trainN": 26,
+   "trainR": 13.05,
+   "trainPf": 2.28,
    "exit": {}
   },
   {
@@ -112,9 +112,9 @@
    "tf": "M5",
    "session": "asia",
    "rr": 1.5,
-   "trainN": 17,
-   "trainR": 10.19,
-   "trainPf": 5.04,
+   "trainN": 16,
+   "trainR": 6.82,
+   "trainPf": 2.91,
    "exit": {}
   }
  ]
