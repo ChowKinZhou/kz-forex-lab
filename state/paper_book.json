@@ -1394,9 +1394,43 @@
    "usd": 2.8783368217510827,
    "exit": "TP",
    "closeT": 1797943800.0
+  },
+  {
+   "strat": "SQZ_n6_notagainst",
+   "iid": 18,
+   "sym": "GOLD",
+   "tf": "M5",
+   "dir": -1,
+   "T": 1797990000.0,
+   "entry": 3584.229951171875,
+   "sl": 3595.6830122479605,
+   "tp": 3567.0503595577475,
+   "rr": 1.5,
+   "riskUsd": 3.4465035012740834,
+   "session": "asia",
+   "atr": 3.5291459171030715,
+   "fam": "SQZ",
+   "openT": 1797990060.0,
+   "cell": {
+    "variant": "SQZ_n6_notagainst",
+    "fam": "SQZ",
+    "sym": "GOLD",
+    "tf": "M5",
+    "session": "asia",
+    "rr": 1.5,
+    "trainN": 16,
+    "trainR": 6.82,
+    "trainPf": 2.91,
+    "exit": {}
+   },
+   "exitRule": {},
+   "R": -1.0,
+   "usd": -3.4465035012740834,
+   "exit": "SL",
+   "closeT": 1797991800.0
   }
  ],
- "lastScanT": 1797960600.0,
+ "lastScanT": 1797994200.0,
  "cooldown": {
   "BOSFVG_L3_none|18|M5|-1": 1797220860.0,
   "BOSFVG_L3_none|2|M10|1": 1797947460.0,
@@ -1412,6 +1446,7 @@
   "BOSFVG_L2_none|11|M10|1": 1797601260.0,
   "BOSFVG_L5_with|11|M15|1": 1797830160.0,
   "BOSFVG_L3_with|11|M15|1": 1797930960.0,
-  "BOSFVG_L5_none|28|M15|-1": 1797938160.0
+  "BOSFVG_L5_none|28|M15|-1": 1797938160.0,
+  "SQZ_n6_notagainst|18|M5|-1": 1797990060.0
  }
 }
