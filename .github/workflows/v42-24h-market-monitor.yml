@@ -1,0 +1,33 @@
+name: v42-24h-market-monitor
+
+on:
+  schedule:
+    - cron: "*/30 * * * 1-5"
+  workflow_dispatch: {}
+
+concurrency:
+  group: v42-market-monitor
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install minimal dependencies
+        run: pip install --quiet pandas numpy yfinance
+      - name: Run V4.2 24h Market Supervisor
+        run: python v42_supervisor/market_supervisor.py
+      - name: Commit updated market state if changed
+        run: |
+          git config user.name "kz-v42-bot"
+          git config user.email "kz-v42-bot@users.noreply.github.com"
+          git add v42_supervisor/state/latest_market_state.json v42_supervisor/state/MARKET_STATUS.md
+          git diff --cached --quiet || (git commit -qm "v42: update 24h market state" && git push -q)

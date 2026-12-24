@@ -1,0 +1,72 @@
+{
+  "updated_at_myt": "2026-12-25 03:45:00 MYT",
+  "blackout_before_min": 30,
+  "blackout_after_min": 30,
+  "note": "High-impact USD/EUR/GBP macro releases (CPI, NFP, FOMC, ECB, BOE). Times in UTC ISO-8601; market_supervisor converts to MYT. Refresh monthly during monthly self-audit.",
+  "events": [
+    {
+      "id": "US_NFP_20270108",
+      "currency": "USD",
+      "type": "NFP",
+      "title": "US Non-Farm Payrolls (Dec)",
+      "utc_time": "2027-01-08T13:30:00Z",
+      "impact": "HIGH"
+    },
+    {
+      "id": "US_CPI_20270113",
+      "currency": "USD",
+      "type": "CPI",
+      "title": "US CPI Inflation (Dec)",
+      "utc_time": "2027-01-13T13:30:00Z",
+      "impact": "HIGH"
+    },
+    {
+      "id": "UK_CPI_20270120",
+      "currency": "GBP",
+      "type": "CPI",
+      "title": "UK CPI Inflation (Dec)",
+      "utc_time": "2027-01-20T07:00:00Z",
+      "impact": "HIGH"
+    },
+    {
+      "id": "ECB_RATE_20270128",
+      "currency": "EUR",
+      "type": "ECB",
+      "title": "ECB Monetary Policy Decision",
+      "utc_time": "2027-01-28T13:15:00Z",
+      "impact": "HIGH"
+    },
+    {
+      "id": "US_FOMC_20270127",
+      "currency": "USD",
+      "type": "FOMC",
+      "title": "FOMC Interest Rate Decision",
+      "utc_time": "2027-01-27T19:00:00Z",
+      "impact": "HIGH"
+    },
+    {
+      "id": "BOE_RATE_20270204",
+      "currency": "GBP",
+      "type": "BOE",
+      "title": "Bank of England Rate Decision",
+      "utc_time": "2027-02-04T12:00:00Z",
+      "impact": "HIGH"
+    },
+    {
+      "id": "US_NFP_20270205",
+      "currency": "USD",
+      "type": "NFP",
+      "title": "US Non-Farm Payrolls (Jan)",
+      "utc_time": "2027-02-05T13:30:00Z",
+      "impact": "HIGH"
+    },
+    {
+      "id": "US_CPI_20270210",
+      "currency": "USD",
+      "type": "CPI",
+      "title": "US CPI Inflation (Jan)",
+      "utc_time": "2027-02-10T13:30:00Z",
+      "impact": "HIGH"
+    }
+  ]
+}

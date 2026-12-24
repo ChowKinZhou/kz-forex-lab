@@ -1,0 +1,434 @@
+{
+  "strategy_version": "V4.2_HIGH_WIN_DAYS",
+  "schema_version": "1.0.0",
+  "frozen_at_myt": "2026-12-25 03:45:00 MYT",
+  "live_enabled": false,
+  "account_mode": "monitor_only",
+  "timezone": "Asia/Kuala_Lumpur",
+  "utc_offset_hours": 8,
+  "isolation_guards": {
+    "forbidden_paths": [
+      "/workspace/forex-bot/",
+      "/workspace/trading-bot/"
+    ],
+    "own_state_dir": "/workspace/forex-bot-gh/v42_supervisor/state",
+    "strict_no_etoro_orders_while_monitor_only": true
+  },
+  "session_rules": {
+    "midnight_window_myt": {
+      "start_hour": 0,
+      "end_hour": 8,
+      "note": "00:00-08:00 MYT: only MIDNIGHT specialist M15_WIDE_MR_BB (shadow/monitor); no R68B live entries"
+    },
+    "fri_no_new_entry_myt": "23:00",
+    "sat_force_flat_myt": "03:00",
+    "m10_midnight_hours_myt": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "symbols": {
+    "EURUSD": {
+      "etoro_instrument_id": 1,
+      "yahoo_ticker": "EURUSD=X",
+      "digits": 5,
+      "group": "USD",
+      "subgroup": "USD_FX",
+      "broker_close_myt": null
+    },
+    "GBPUSD": {
+      "etoro_instrument_id": 2,
+      "yahoo_ticker": "GBPUSD=X",
+      "digits": 5,
+      "group": "USD",
+      "subgroup": "USD_FX",
+      "broker_close_myt": null
+    },
+    "NZDUSD": {
+      "etoro_instrument_id": 3,
+      "yahoo_ticker": "NZDUSD=X",
+      "digits": 5,
+      "group": "USD",
+      "subgroup": "USD_FX",
+      "broker_close_myt": null
+    },
+    "USDCAD": {
+      "etoro_instrument_id": 4,
+      "yahoo_ticker": "USDCAD=X",
+      "digits": 5,
+      "group": "USD",
+      "subgroup": "USD_FX",
+      "broker_close_myt": null
+    },
+    "USDCHF": {
+      "etoro_instrument_id": 6,
+      "yahoo_ticker": "USDCHF=X",
+      "digits": 5,
+      "group": "USD",
+      "subgroup": "USD_FX",
+      "broker_close_myt": null
+    },
+    "GOLD": {
+      "etoro_instrument_id": 18,
+      "yahoo_ticker": "GC=F",
+      "digits": 2,
+      "group": "GOLD",
+      "subgroup": "GOLD",
+      "broker_close_myt": {
+        "start": "06:00",
+        "end": "07:00"
+      }
+    },
+    "SPX500": {
+      "etoro_instrument_id": 27,
+      "yahoo_ticker": "ES=F",
+      "digits": 2,
+      "group": "IDX",
+      "subgroup": "US_IDX",
+      "broker_close_myt": null
+    },
+    "NSDQ100": {
+      "etoro_instrument_id": 28,
+      "yahoo_ticker": "NQ=F",
+      "digits": 2,
+      "group": "IDX",
+      "subgroup": "US_IDX",
+      "broker_close_myt": {
+        "start": "06:00",
+        "end": "07:00"
+      }
+    },
+    "FRA40": {
+      "etoro_instrument_id": 31,
+      "yahoo_ticker": "^FCHI",
+      "digits": 2,
+      "group": "IDX",
+      "subgroup": "EU_IDX",
+      "broker_close_myt": null
+    },
+    "GER40": {
+      "etoro_instrument_id": 32,
+      "yahoo_ticker": "^GDAXI",
+      "digits": 2,
+      "group": "IDX",
+      "subgroup": "EU_IDX",
+      "broker_close_myt": null
+    }
+  },
+  "active_strategies": [
+    {
+      "name": "BB_SQZ",
+      "family": "BREAKOUT",
+      "source": "R68B"
+    },
+    {
+      "name": "EXT11_FIB_PIVOT_BRK",
+      "family": "BREAKOUT",
+      "source": "R68B"
+    },
+    {
+      "name": "EXT4_PWHL_BRK",
+      "family": "BREAKOUT",
+      "source": "R68B"
+    },
+    {
+      "name": "CONNORS_RSI",
+      "family": "MEAN_REV",
+      "source": "R68B"
+    },
+    {
+      "name": "EXT12_PD_RANGE_FADE",
+      "family": "MEAN_REV",
+      "source": "R68B"
+    },
+    {
+      "name": "M15_WIDE_MR_BB",
+      "family": "MEAN_REV",
+      "source": "MIDNIGHT"
+    },
+    {
+      "name": "PDH_FADE",
+      "family": "MEAN_REV",
+      "source": "R68B"
+    },
+    {
+      "name": "PINBAR",
+      "family": "MEAN_REV",
+      "source": "R68B"
+    },
+    {
+      "name": "RSI2",
+      "family": "MEAN_REV",
+      "source": "R68B"
+    },
+    {
+      "name": "EXT14_VOL_EXP_PB",
+      "family": "TREND_PB",
+      "source": "R68B"
+    },
+    {
+      "name": "EXT2_RBREAKER",
+      "family": "TREND_PB",
+      "source": "R68B"
+    },
+    {
+      "name": "EXT_EMA_PB_ADX",
+      "family": "TREND_PB",
+      "source": "R68B"
+    },
+    {
+      "name": "HOLY_GRAIL",
+      "family": "TREND_PB",
+      "source": "R68B"
+    },
+    {
+      "name": "ORDER_BLOCK",
+      "family": "TREND_PB",
+      "source": "R68B"
+    }
+  ],
+  "demoted_strategies": [
+    {
+      "name": "H1_TREND_RSI2",
+      "family": "TREND_PB",
+      "source": "MIDNIGHT",
+      "reason": "V4.2 training ablation: near-zero expectancy deadweight contributing losing days"
+    },
+    {
+      "name": "ORB",
+      "family": "BREAKOUT",
+      "source": "R68B",
+      "reason": "V4.2 training ablation: high false-breakout drag in chop/volatile regimes"
+    }
+  ],
+  "v4_supervisor_rules": {
+    "surg_macro_block": {
+      "h4_adx_min": 28,
+      "h1_atrp_min": 65,
+      "block_family": "BREAKOUT",
+      "when_d1_align": -1
+    },
+    "surg_macro_scale": {
+      "mr_h4h1_mismatch_mult": 0.45,
+      "mr_macro_strong_d1_aligned_mult": 0.5,
+      "tpb_no_mtf_mult": 0.65
+    },
+    "midnight_trim": {
+      "block_when_h4_align": -1,
+      "scale_mult": 0.6
+    },
+    "mtf_boost": {
+      "h1_state_aligned_mult": 1.25,
+      "h1_h4_both_aligned_mult": 1.18,
+      "h1_only_aligned_mult": 1.08,
+      "h1_counter_mult": 0.8,
+      "cm_align_pos_th": 0.15,
+      "cm_align_pos_mult": 1.08,
+      "cm_align_neg_th": -0.15,
+      "cm_align_neg_mult": 0.88
+    },
+    "port_health": {
+      "window_trades": 20,
+      "neg_expectancy_r_th": -0.1,
+      "scale_mult": 0.65
+    },
+    "sym_pause": {
+      "window_trades": 80,
+      "pause_mean_r_th": -0.14,
+      "min_pause_hours": 72,
+      "resume_window_trades": 45,
+      "resume_mean_r_th": 0.04
+    },
+    "dd_throttle": {
+      "tier1_dd_pct": 0.12,
+      "tier1_mult": 0.7,
+      "tier2_dd_pct": 0.25,
+      "tier2_mult": 0.45
+    },
+    "group_cap": {
+      "max_per_group": 3,
+      "groups": [
+        "IDX",
+        "USD",
+        "GOLD"
+      ]
+    },
+    "risk_sizing": {
+      "start_capital_usd": 200,
+      "dynamic_equity_risk_pct": 0.028,
+      "leverage": 20,
+      "min_margin_usd": 50,
+      "max_single_margin_frac": 0.15,
+      "max_margin_abs_usd": 600,
+      "rm_clamp_min": 0.25,
+      "rm_clamp_max": 2.2,
+      "min_tp_rr": 1.5,
+      "setup_cooldown_min": 30
+    }
+  },
+  "m10_exit_rules": {
+    "enabled": true,
+    "check_interval_min": 10,
+    "be_trig_r": 0.75,
+    "be_lock_r": 0.05,
+    "trail_trig_r": 0.85,
+    "trail_dist_r": 0.6,
+    "apply_only_in": {
+      "treg_equals": 0,
+      "or_h1_chop_gte": 60,
+      "or_midnight_myt_hours": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "trend_hands_off": true
+  },
+  "news_blackout_rules": {
+    "enabled": true,
+    "blackout_before_min": 30,
+    "blackout_after_min": 30,
+    "currencies": [
+      "USD",
+      "EUR",
+      "GBP"
+    ],
+    "event_types": [
+      "CPI",
+      "NFP",
+      "FOMC",
+      "ECB",
+      "BOE"
+    ],
+    "calendar_file": "news_calendar.json",
+    "graceful_fallback_if_missing": true
+  },
+  "capital_tier_rules": {
+    "tier1_small_cap": {
+      "equity_min_usd": 200,
+      "equity_max_usd": 800,
+      "strategy_pool": "V4.2_HIGH_WIN_DAYS"
+    },
+    "tier2_growth_cap": {
+      "equity_trigger_usd": 1000,
+      "sustained_weeks_required": 4,
+      "target_strategy_pool": "V4_SUPERVISOR_CORE",
+      "require_audit_pass": true
+    }
+  },
+  "governance": {
+    "daily_audit_myt": "06:05",
+    "weekly_audit_myt": "Sun 08:30",
+    "biweekly_oos_check": "Every 2 weeks Sun 08:35 MYT",
+    "monthly_full_review": "1st of month 08:40 MYT",
+    "notify_sunday_only_if_strategy_changed": true,
+    "demotion_rule": {
+      "rolling_window_weeks": 2,
+      "min_sample_trades": 20,
+      "max_mean_r_for_demotion": 0
+    },
+    "promotion_gate_4_windows": {
+      "required_windows": [
+        "OOS_3M",
+        "OOS_1M",
+        "OOS_2W",
+        "OOS_1W"
+      ],
+      "all_must_beat_incumbent": true,
+      "min_sample_trades_per_window": 20,
+      "zero_lookahead_required": true
+    },
+    "config_history_dir": "config_history"
+  },
+  "incumbent_benchmarks": {
+    "FULL_12M": {
+      "end_eq": 9461.96,
+      "total_net": 9261.96,
+      "max_dd_pct": 14.1,
+      "wr": 54.8,
+      "n_trades": 1940,
+      "pf": 1.53,
+      "pos_days": 154,
+      "neg_days": 108,
+      "pos_weeks": 45,
+      "neg_weeks": 9,
+      "pos_months": 13,
+      "total_months": 13
+    },
+    "OOS_3M": {
+      "end_eq": 477.47,
+      "total_net": 277.47,
+      "max_dd_pct": 18.3,
+      "wr": 52.7,
+      "n_trades": 410,
+      "pf": 1.41,
+      "pos_days": 31,
+      "neg_days": 32,
+      "pos_weeks": 11,
+      "neg_weeks": 2
+    },
+    "OOS_1M": {
+      "end_eq": 301.42,
+      "total_net": 101.42,
+      "max_dd_pct": 15.5,
+      "wr": 52,
+      "n_trades": 123,
+      "pf": 1.58,
+      "pos_days": 10,
+      "neg_days": 12,
+      "pos_weeks": 5,
+      "neg_weeks": 0
+    },
+    "OOS_2W": {
+      "end_eq": 242.55,
+      "total_net": 42.55,
+      "max_dd_pct": 16.5,
+      "wr": 56.1,
+      "n_trades": 57,
+      "pf": 1.53,
+      "pos_days": 5,
+      "neg_days": 5,
+      "pos_weeks": 2,
+      "neg_weeks": 1
+    },
+    "OOS_1W": {
+      "end_eq": 260.31,
+      "total_net": 60.31,
+      "max_dd_pct": 4.1,
+      "wr": 69.6,
+      "n_trades": 23,
+      "pf": 3.79,
+      "pos_days": 4,
+      "neg_days": 1,
+      "pos_weeks": 2,
+      "neg_weeks": 0
+    },
+    "STRESS_NOV": {
+      "end_eq": 244.65,
+      "total_net": 44.65,
+      "max_dd_pct": 5.2,
+      "wr": 53.8,
+      "n_trades": 39,
+      "pf": 1.79
+    },
+    "STRESS_LW": {
+      "end_eq": 230.39,
+      "total_net": 30.39,
+      "max_dd_pct": 7.8,
+      "wr": 54.8,
+      "n_trades": 31,
+      "pf": 1.78
+    }
+  }
+}
