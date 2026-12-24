@@ -3,10 +3,10 @@
   "strategy_version": "V4.2_HIGH_WIN_DAYS",
   "live_enabled": false,
   "account_mode": "monitor_only",
-  "generated_at_myt": "2026-12-25 03:49:18 MYT",
+  "generated_at_myt": "2026-12-25 04:05:55 MYT",
   "strategy_changed": false,
   "notify_sunday": false,
-  "config_snapshot": "config_v42_20261225_034918_f38e47ab0a32.json",
+  "config_snapshot": "config_v42_20261225_040555_fb844f9248d1.json",
   "trade_audit": {
     "total_closed": 0,
     "net_pnl_usd": 0.0,
@@ -28,11 +28,13 @@
   "promotion_gate": {
     "has_candidate": false,
     "passed": false,
+    "promotion_blocked": false,
+    "local_1y_dataset_present": true,
     "reason": "本期无待审新候选策略，维持 V4.2_HIGH_WIN_DAYS"
   },
   "capital_tier_status": "当前虚拟/参考净值 $200.00（$200-$800 起步档，继续锁定 V4.2_HIGH_WIN_DAYS）",
   "market_snapshot_summary": {
-    "updated_at_myt": "2026-12-25 03:49:15 MYT",
+    "updated_at_myt": "2026-12-25 03:50:05 MYT",
     "total_symbols": 10,
     "open_symbols": 8,
     "closed_or_holiday_symbols": 2,

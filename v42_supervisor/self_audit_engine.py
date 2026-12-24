@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 """
 V4.2_HIGH_WIN_DAYS Self-Audit & Evolution Engine.
-Supports --mode daily | weekly | biweekly | monthly.
+Supports:
+  --mode daily | weekly | biweekly | monthly
+  --verify-1y [--preset test_a_pass|test_b_reject|self_check] [--candidate-json FILE] [--incumbent-json FILE] [--output-json FILE]
+
+IRON RULE: No strategy, parameter, or exit change may ever be promoted without
+actually executing the full 1-year historical M5 bar-by-bar replay + 4 OOS windows
+(FULL_12M, OOS_3M, OOS_1M, OOS_2W, OOS_1W) against the incumbent.
 """
 from __future__ import annotations
 
@@ -9,10 +15,12 @@ import argparse
 import hashlib
 import json
 import shutil
+import sys
+import time
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 PKG_DIR = Path(__file__).resolve().parent
 CONFIG_PATH = PKG_DIR / "config_v42.json"
@@ -20,6 +28,11 @@ STATE_DIR = PKG_DIR / "state"
 REPORTS_DIR = PKG_DIR / "reports"
 HISTORY_DIR = PKG_DIR / "config_history"
 MYT = timezone(timedelta(hours=8))
+
+DEFAULT_LOCAL_DATASET = Path("/workspace/forex-bot-gh/lab/regime_v3_sniper_20261225/enriched_unified.pkl")
+DEFAULT_LOCAL_ENGINE_DIR = Path("/workspace/forex-bot-gh/lab/regime_v4_losing_day_opt_20261225")
+
+_CACHED_REPLAY_DATA: Optional[Tuple[Any, Any]] = None
 
 
 def load_json(path: Path, default: Any = None) -> Any:
@@ -39,6 +52,204 @@ def archive_config_snapshot(cfg_path: Path, dt_myt: datetime) -> str:
     fname = f"config_v42_{dt_myt.strftime('%Y%m%d_%H%M%S')}_{digest}.json"
     shutil.copy2(cfg_path, HISTORY_DIR / fname)
     return fname
+
+
+def default_incumbent_spec_from_config(cfg: Dict[str, Any]) -> Dict[str, Any]:
+    m10 = cfg.get("m10_exit_rules", {})
+    demoted = [s["name"] for s in cfg.get("demoted_strategies", [])]
+    return {
+        "name": cfg.get("strategy_version", "V4.2_HIGH_WIN_DAYS"),
+        "m10_params": {
+            "be_trig_r": float(m10.get("be_trig_r", 0.75)),
+            "be_lock_r": float(m10.get("be_lock_r", 0.05)),
+            "trail_trig_r": float(m10.get("trail_trig_r", 0.85)),
+            "trail_dist_r": float(m10.get("trail_dist_r", 0.60)),
+        },
+        "drop_strats": demoted,
+        "sim_kwargs": {},
+    }
+
+
+def _resolve_local_backtest_paths(cfg: Optional[Dict[str, Any]] = None) -> Tuple[Path, Path]:
+    gate = (cfg or {}).get("governance", {}).get("promotion_gate_5_windows", {})
+    ds = Path(gate.get("local_dataset_path", str(DEFAULT_LOCAL_DATASET)))
+    eng = Path(gate.get("local_engine_dir", str(DEFAULT_LOCAL_ENGINE_DIR)))
+    return ds, eng
+
+
+def run_full_1y_backtest_gate(
+    candidate_spec: Dict[str, Any],
+    incumbent_spec: Optional[Dict[str, Any]] = None,
+    cfg: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """
+    REAL executable 1-year + 4-window OOS backtest gate.
+    Runs zero-lookahead M5 bar-by-bar replay for BOTH incumbent and candidate across:
+      1. FULL_12M (2025-12-15..2026-12-23, $200 start): cand.end_eq > inc.end_eq AND cand.max_dd_pct <= inc.max_dd_pct + 1.0 AND cand.pos_months >= 12
+      2. OOS_3M   (fresh $200 + causal warmup): cand.total_net > inc.total_net AND cand.n_trades >= 20
+      3. OOS_1M   (fresh $200 + causal warmup): cand.total_net > inc.total_net AND cand.n_trades >= 20
+      4. OOS_2W   (fresh $200 + causal warmup): cand.total_net > inc.total_net AND cand.n_trades >= 20
+      5. OOS_1W   (fresh $200 + causal warmup): cand.total_net > inc.total_net
+    If local dataset is absent (e.g. GitHub Actions), explicitly blocks promotion.
+    NEVER modifies config_v42.json.
+    """
+    global _CACHED_REPLAY_DATA
+    t0 = time.time()
+    dt_myt = datetime.now(MYT)
+    if cfg is None:
+        cfg = load_json(CONFIG_PATH, default={}) or {}
+    if incumbent_spec is None:
+        incumbent_spec = default_incumbent_spec_from_config(cfg)
+
+    ds_path, eng_dir = _resolve_local_backtest_paths(cfg)
+    engine_file = eng_dir / "v42_common.py"
+    if not ds_path.exists() or not engine_file.exists():
+        return {
+            "approved": False,
+            "promotion_blocked": True,
+            "reason": "local_1y_backtest_required",
+            "detail": f"Local 1Y dataset ({ds_path}) or engine ({engine_file}) absent; auto-promotion blocked.",
+            "incumbent_name": incumbent_spec.get("name", "INCUMBENT"),
+            "candidate_name": candidate_spec.get("name", "CANDIDATE"),
+            "failing_windows": ["FULL_12M", "OOS_3M", "OOS_1M", "OOS_2W", "OOS_1W"],
+            "checks": [],
+            "config_modified": False,
+            "verified_at_myt": dt_myt.strftime("%Y-%m-%d %H:%M:%S MYT"),
+            "elapsed_sec": round(time.time() - t0, 3),
+        }
+
+    eng_str = str(eng_dir)
+    if eng_str not in sys.path:
+        sys.path.insert(0, eng_str)
+    from v42_common import (  # type: ignore
+        HIGH_WR_STRATS,
+        W_1M_S,
+        W_1W_S,
+        W_2W_S,
+        W_3M_S,
+        W_END,
+        W_FULL_S,
+        b4_mask,
+        extended_metrics,
+        prepare_replay_dataset,
+        run_on_base,
+        sim_v42,
+    )
+
+    if _CACHED_REPLAY_DATA is None:
+        _CACHED_REPLAY_DATA = prepare_replay_dataset()
+    uni_base, sym_packs = _CACHED_REPLAY_DATA
+
+    def _build_pool(spec: Dict[str, Any]) -> List[Dict[str, Any]]:
+        m10_params = spec.get("m10_params")
+        if m10_params:
+            replayed = run_on_base(uni_base, sym_packs, m10_params, b4_mask)
+        else:
+            replayed = uni_base
+        base_strats = set(spec.get("base_strats", HIGH_WR_STRATS))
+        return [t for t in replayed if t["strat"] in base_strats]
+
+    def _run_spec_windows(spec: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+        pool = _build_pool(spec)
+        drop_strats = set(spec.get("drop_strats", [])) or None
+        drop_syms = set(spec.get("drop_syms", [])) or None
+        extra_kw = dict(spec.get("sim_kwargs", {}) or {})
+        windows = [
+            ("FULL_12M", W_FULL_S, W_END, False),
+            ("OOS_3M", W_3M_S, W_END, True),
+            ("OOS_1M", W_1M_S, W_END, True),
+            ("OOS_2W", W_2W_S, W_END, True),
+            ("OOS_1W", W_1W_S, W_END, True),
+        ]
+        out: Dict[str, Dict[str, Any]] = {}
+        for wname, ws, we, use_warm in windows:
+            r = sim_v42(
+                pool,
+                ws,
+                we,
+                200.0,
+                warmup_history_trades=(pool if use_warm else None),
+                drop_strats=drop_strats,
+                drop_syms=drop_syms,
+                **extra_kw,
+            )
+            out[wname] = extended_metrics(r["taken"], r["sigs"], ws, we, 200.0)
+        return out
+
+    inc_res = _run_spec_windows(incumbent_spec)
+    cand_res = _run_spec_windows(candidate_spec)
+
+    gate_cfg = cfg.get("governance", {}).get("promotion_gate_5_windows", {})
+    full_rules = gate_cfg.get("full_12m_rules", {})
+    dd_tol = float(full_rules.get("max_dd_tolerance_pct", 1.0))
+    min_pos_mo = int(full_rules.get("min_profitable_months", 12))
+    oos_rules = gate_cfg.get("oos_rules", {})
+
+    checks: List[Dict[str, Any]] = []
+    failing_windows: List[str] = []
+
+    # 1. FULL_12M gate
+    ci, ii = cand_res["FULL_12M"], inc_res["FULL_12M"]
+    eq_ok = float(ci["end_eq"]) > float(ii["end_eq"])
+    dd_ok = float(ci["max_dd_pct"]) <= float(ii["max_dd_pct"]) + dd_tol
+    mo_ok = int(ci["pos_months"]) >= min_pos_mo
+    full_pass = eq_ok and dd_ok and mo_ok
+    if not full_pass:
+        failing_windows.append("FULL_12M")
+    checks.append({
+        "window": "FULL_12M",
+        "passed": full_pass,
+        "cand_end_eq": round(float(ci["end_eq"]), 2),
+        "inc_end_eq": round(float(ii["end_eq"]), 2),
+        "cand_net": round(float(ci["total_net"]), 2),
+        "inc_net": round(float(ii["total_net"]), 2),
+        "cand_dd_pct": round(float(ci["max_dd_pct"]), 2),
+        "inc_dd_pct": round(float(ii["max_dd_pct"]), 2),
+        "cand_pos_months": int(ci["pos_months"]),
+        "cand_total_months": int(ci["total_months"]),
+        "cand_n_trades": int(ci["n_trades"]),
+        "inc_n_trades": int(ii["n_trades"]),
+        "subchecks": {"beat_equity": eq_ok, "dd_within_tol": dd_ok, "min_profitable_months": mo_ok},
+    })
+
+    # 2..5 OOS gates
+    for wname, default_min_n in [("OOS_3M", 20), ("OOS_1M", 20), ("OOS_2W", 20), ("OOS_1W", 1)]:
+        c_m, i_m = cand_res[wname], inc_res[wname]
+        min_n = int(oos_rules.get(wname, {}).get("min_sample_trades", default_min_n))
+        net_ok = float(c_m["total_net"]) > float(i_m["total_net"])
+        n_ok = int(c_m["n_trades"]) >= min_n
+        w_pass = net_ok and n_ok
+        if not w_pass:
+            failing_windows.append(wname)
+        checks.append({
+            "window": wname,
+            "passed": w_pass,
+            "cand_end_eq": round(float(c_m["end_eq"]), 2),
+            "inc_end_eq": round(float(i_m["end_eq"]), 2),
+            "cand_net": round(float(c_m["total_net"]), 2),
+            "inc_net": round(float(i_m["total_net"]), 2),
+            "cand_dd_pct": round(float(c_m["max_dd_pct"]), 2),
+            "inc_dd_pct": round(float(i_m["max_dd_pct"]), 2),
+            "cand_n_trades": int(c_m["n_trades"]),
+            "inc_n_trades": int(i_m["n_trades"]),
+            "min_n_required": min_n,
+            "subchecks": {"beat_net": net_ok, "min_sample_ok": n_ok},
+        })
+
+    approved = len(failing_windows) == 0
+    return {
+        "approved": approved,
+        "promotion_blocked": False,
+        "zero_lookahead": True,
+        "incumbent_name": incumbent_spec.get("name", "INCUMBENT"),
+        "candidate_name": candidate_spec.get("name", "CANDIDATE"),
+        "failing_windows": failing_windows,
+        "reason": "ALL_5_WINDOWS_PASSED_REAL_1Y_REPLAY" if approved else f"REJECTED_FAILING_WINDOWS:{failing_windows}",
+        "checks": checks,
+        "config_modified": False,
+        "verified_at_myt": dt_myt.strftime("%Y-%m-%d %H:%M:%S MYT"),
+        "elapsed_sec": round(time.time() - t0, 2),
+    }
 
 
 def audit_trades(trades: List[Dict[str, Any]], cfg: Dict[str, Any], dt_myt: datetime) -> Dict[str, Any]:
@@ -128,30 +339,39 @@ def audit_trades(trades: List[Dict[str, Any]], cfg: Dict[str, Any], dt_myt: date
 
 
 def evaluate_promotion_gate(candidate: Optional[Dict[str, Any]], cfg: Dict[str, Any]) -> Dict[str, Any]:
+    ds_path, eng_dir = _resolve_local_backtest_paths(cfg)
+    local_ready = ds_path.exists() and (eng_dir / "v42_common.py").exists()
     if not candidate:
-        return {"has_candidate": False, "passed": False, "reason": "本期无待审新候选策略，维持 V4.2_HIGH_WIN_DAYS"}
-    gate = cfg["governance"]["promotion_gate_4_windows"]
-    inc = cfg["incumbent_benchmarks"]
-    req_wins = gate["required_windows"]
-    min_n = int(gate["min_sample_trades_per_window"])
-    checks = []
-    all_pass = bool(candidate.get("zero_lookahead", False))
-    for w in req_wins:
-        c_w = candidate.get("windows", {}).get(w, {})
-        i_w = inc.get(w, {})
-        n_ok = int(c_w.get("n_trades", 0)) >= min_n
-        net_ok = float(c_w.get("total_net", -1e9)) > float(i_w.get("total_net", 1e9))
-        passed = n_ok and net_ok
-        if not passed:
-            all_pass = False
-        checks.append({"window": w, "cand_net": c_w.get("total_net"), "inc_net": i_w.get("total_net"), "cand_n": c_w.get("n_trades"), "passed": passed})
+        return {
+            "has_candidate": False,
+            "passed": False,
+            "promotion_blocked": not local_ready,
+            "local_1y_dataset_present": local_ready,
+            "reason": "本期无待审新候选策略，维持 V4.2_HIGH_WIN_DAYS" if local_ready else "local_1y_backtest_required (云端环境无本地1年M5数据，禁止自动上线任何策略改动)",
+        }
+    if not local_ready:
+        return {
+            "has_candidate": True,
+            "candidate_name": candidate.get("name", "UNNAMED"),
+            "passed": False,
+            "promotion_blocked": True,
+            "local_1y_dataset_present": False,
+            "reason": "local_1y_backtest_required",
+            "detail": "GitHub Actions / remote runner lacks local 1-year M5 dataset; auto-promotion is strictly blocked.",
+        }
+    # Local dataset exists -> execute real 1-year + 4-window OOS replay gate
+    cand_spec = candidate.get("candidate_spec", candidate)
+    gate_res = run_full_1y_backtest_gate(cand_spec, incumbent_spec=default_incumbent_spec_from_config(cfg), cfg=cfg)
     return {
         "has_candidate": True,
-        "candidate_name": candidate.get("name", "UNNAMED"),
-        "zero_lookahead": bool(candidate.get("zero_lookahead", False)),
-        "passed": all_pass,
-        "checks": checks,
-        "reason": "四窗口全部跑赢基准且零未来函数，满足上线门槛" if all_pass else "未满足四窗口全胜或样本/零未来函数门槛，拒绝替换",
+        "candidate_name": gate_res["candidate_name"],
+        "passed": bool(gate_res["approved"]),
+        "promotion_blocked": bool(gate_res["promotion_blocked"]),
+        "local_1y_dataset_present": True,
+        "zero_lookahead": bool(gate_res.get("zero_lookahead", False)),
+        "failing_windows": gate_res["failing_windows"],
+        "checks": gate_res["checks"],
+        "reason": gate_res["reason"],
     }
 
 
@@ -183,9 +403,9 @@ def render_report_md(mode: str, payload: Dict[str, Any]) -> str:
         ])
     lines.extend([
         "",
-        "## 二、子策略淘汰与四窗口上线门禁",
+        "## 二、子策略淘汰与实跑1年+四窗口上线铁门槛",
         f"- 近 2 周滚动淘汰触发（样本 >= 20 且均值 < 0R）：**{len(ta['demotion_candidates'])} 个**" + ("" if not ta["demotion_candidates"] else f" -> {bt}{ta['demotion_candidates']}{bt}"),
-        f"- 新策略/参数四窗口门禁（3M/1M/2W/1W 全胜基准）：{bt}{pg['reason']}{bt}",
+        f"- 实跑 1 年历史 + 3M/1M/2W/1W 五窗口门禁：{bt}{pg['reason']}{bt}（{bt}promotion_blocked={str(pg.get('promotion_blocked', False)).lower()}{bt}）",
         "",
         "## 三、当前市场快照与资金换挡状态",
         f"- 最新市场监控时间：{ms.get('updated_at_myt', 'N/A')}（开市品种 {ms.get('open_symbols', 0)}/{ms.get('total_symbols', 10)}，M10 激活 {ms.get('m10_active_symbols', 0)}）",
@@ -239,14 +459,53 @@ def run_audit(mode: str) -> Dict[str, Any]:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "latest.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (out_dir / "latest.md").write_text(render_report_md(mode, payload), encoding="utf-8")
-    print(f"[{payload['generated_at_myt']}] self_audit_engine ({mode}) OK | strategy_changed={strategy_changed} snapshot={snap_name}")
+    print(f"[{payload['generated_at_myt']}] self_audit_engine ({mode}) OK | strategy_changed={strategy_changed} promotion_blocked={pg.get('promotion_blocked', False)} snapshot={snap_name}")
     return payload
 
 
+def _preset_specs(preset: str, cfg: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    v42_spec = default_incumbent_spec_from_config(cfg)
+    v4_b4_spec = {
+        "name": "V4_HIGHWR_B4",
+        "m10_params": {"be_trig_r": 1.00, "be_lock_r": 0.05, "trail_trig_r": 1.00, "trail_dist_r": 0.80},
+        "drop_strats": [],
+        "sim_kwargs": {},
+    }
+    if preset == "test_a_pass":
+        return v42_spec, v4_b4_spec
+    if preset == "test_b_reject":
+        return v4_b4_spec, v42_spec
+    if preset == "self_check":
+        return v42_spec, v42_spec
+    raise ValueError(f"Unknown preset: {preset}")
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="V4.2_HIGH_WIN_DAYS Self-Audit Engine")
-    ap.add_argument("--mode", choices=["daily", "weekly", "biweekly", "monthly"], required=True)
+    ap = argparse.ArgumentParser(description="V4.2_HIGH_WIN_DAYS Self-Audit & Mandatory 1Y Backtest Gate Engine")
+    ap.add_argument("--mode", choices=["daily", "weekly", "biweekly", "monthly"], default=None)
+    ap.add_argument("--verify-1y", action="store_true", help="Run real 1-year + 4-window OOS backtest promotion gate")
+    ap.add_argument("--preset", choices=["test_a_pass", "test_b_reject", "self_check"], default="self_check")
+    ap.add_argument("--candidate-json", type=str, default=None)
+    ap.add_argument("--incumbent-json", type=str, default=None)
+    ap.add_argument("--output-json", type=str, default=None)
     args = ap.parse_args()
+
+    if args.verify_1y:
+        cfg = load_json(CONFIG_PATH, default={}) or {}
+        if args.candidate_json:
+            cand = load_json(Path(args.candidate_json))
+            inc = load_json(Path(args.incumbent_json)) if args.incumbent_json else default_incumbent_spec_from_config(cfg)
+        else:
+            cand, inc = _preset_specs(args.preset, cfg)
+        res = run_full_1y_backtest_gate(cand, inc, cfg)
+        txt = json.dumps(res, ensure_ascii=False, indent=2)
+        if args.output_json:
+            Path(args.output_json).write_text(txt + "\n", encoding="utf-8")
+        print(txt)
+        return
+
+    if not args.mode:
+        ap.error("Either --mode or --verify-1y is required")
     run_audit(args.mode)
 
 

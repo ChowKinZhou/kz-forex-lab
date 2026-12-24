@@ -1,6 +1,6 @@
 {
   "strategy_version": "V4.2_HIGH_WIN_DAYS",
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "frozen_at_myt": "2026-12-25 03:45:00 MYT",
   "live_enabled": false,
   "account_mode": "monitor_only",
@@ -349,7 +349,45 @@
       "min_sample_trades_per_window": 20,
       "zero_lookahead_required": true
     },
-    "config_history_dir": "config_history"
+    "config_history_dir": "config_history",
+    "promotion_gate_5_windows": {
+      "mandatory_1y_backtest_required": true,
+      "block_promotion_if_local_dataset_absent": true,
+      "local_dataset_path": "/workspace/forex-bot-gh/lab/regime_v3_sniper_20261225/enriched_unified.pkl",
+      "local_engine_dir": "/workspace/forex-bot-gh/lab/regime_v4_losing_day_opt_20261225",
+      "required_windows": [
+        "FULL_12M",
+        "OOS_3M",
+        "OOS_1M",
+        "OOS_2W",
+        "OOS_1W"
+      ],
+      "full_12m_rules": {
+        "must_beat_incumbent_equity": true,
+        "max_dd_tolerance_pct": 1,
+        "min_profitable_months": 12
+      },
+      "oos_rules": {
+        "OOS_3M": {
+          "must_beat_incumbent_net": true,
+          "min_sample_trades": 20
+        },
+        "OOS_1M": {
+          "must_beat_incumbent_net": true,
+          "min_sample_trades": 20
+        },
+        "OOS_2W": {
+          "must_beat_incumbent_net": true,
+          "min_sample_trades": 20
+        },
+        "OOS_1W": {
+          "must_beat_incumbent_net": true,
+          "min_sample_trades": 1
+        }
+      },
+      "zero_lookahead_required": true,
+      "never_modify_config_on_reject": true
+    }
   },
   "incumbent_benchmarks": {
     "FULL_12M": {
