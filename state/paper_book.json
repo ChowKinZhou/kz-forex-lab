@@ -1462,9 +1462,43 @@
    "usd": -0.701321908486235,
    "exit": "SL",
    "closeT": 1798009500.0
+  },
+  {
+   "strat": "BOSFVG_L3_none",
+   "iid": 2,
+   "sym": "GBPUSD",
+   "tf": "M10",
+   "dir": -1,
+   "T": 1798035600.0,
+   "entry": 1.2740639448165894,
+   "sl": 1.274956464348379,
+   "tp": 1.2727251655189047,
+   "rr": 1.5,
+   "riskUsd": 0.8437720384155919,
+   "session": "ny",
+   "atr": 0.00048009987417114427,
+   "fam": "BOSFVG",
+   "openT": 1798035660.0,
+   "cell": {
+    "variant": "BOSFVG_L3_none",
+    "fam": "BOSFVG",
+    "sym": "GBPUSD",
+    "tf": "M10",
+    "session": "ny",
+    "rr": 1.5,
+    "trainN": 18,
+    "trainR": 11.66,
+    "trainPf": 3.89,
+    "exit": {}
+   },
+   "exitRule": {},
+   "R": -1.0,
+   "usd": -0.8437720384155919,
+   "exit": "SL",
+   "closeT": 1798043700.0
   }
  ],
- "lastScanT": 1798017900.0,
+ "lastScanT": 1798077600.0,
  "cooldown": {
   "BOSFVG_L3_none|18|M5|-1": 1797220860.0,
   "BOSFVG_L3_none|2|M10|1": 1797947460.0,
@@ -1482,6 +1516,7 @@
   "BOSFVG_L3_with|11|M15|1": 1797930960.0,
   "BOSFVG_L5_none|28|M15|-1": 1797938160.0,
   "SQZ_n6_notagainst|18|M5|-1": 1797990060.0,
-  "BOSFVG_L5_with|11|M15|-1": 1798008360.0
+  "BOSFVG_L5_with|11|M15|-1": 1798008360.0,
+  "BOSFVG_L3_none|2|M10|-1": 1798035660.0
  }
 }
