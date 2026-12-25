@@ -2,8 +2,8 @@
   "strategy_version": "V4.2_HIGH_WIN_DAYS",
   "schema_version": "1.1.0",
   "frozen_at_myt": "2026-12-25 03:45:00 MYT",
-  "live_enabled": false,
-  "account_mode": "monitor_only",
+  "live_enabled": true,
+  "account_mode": "demo",
   "timezone": "Asia/Kuala_Lumpur",
   "utc_offset_hours": 8,
   "isolation_guards": {
@@ -12,7 +12,10 @@
       "/workspace/trading-bot/"
     ],
     "own_state_dir": "/workspace/forex-bot-gh/v42_supervisor/state",
-    "strict_no_etoro_orders_while_monitor_only": true
+    "strict_no_etoro_orders_while_monitor_only": true,
+    "hard_demo_only": true,
+    "strict_forbid_real_account": true,
+    "own_demo_state_file": "/workspace/forex-bot-gh/v42_supervisor/state/demo_v42_state.json"
   },
   "session_rules": {
     "midnight_window_myt": {
@@ -31,7 +34,21 @@
       5,
       6,
       7
-    ]
+    ],
+    "canonical_session_contract": {
+      "contract_id": "S1_MON_0800+S2_EU_1600_0030",
+      "drop_mon_pre_0800_myt": true,
+      "eu_index_session_myt": {
+        "symbols": [
+          "GER40",
+          "FRA40"
+        ],
+        "start_myt": "16:00",
+        "end_myt": "00:30"
+      },
+      "prefer_etoro_m5_feed": true,
+      "etoro_m5_archive_dir": "/workspace/forex-bot-gh/v42_supervisor/state/etoro_m5_archive"
+    }
   },
   "symbols": {
     "EURUSD": {
@@ -246,9 +263,9 @@
       "resume_mean_r_th": 0.04
     },
     "dd_throttle": {
-      "tier1_dd_pct": 0.12,
+      "tier1_dd_pct": 0.18,
       "tier1_mult": 0.7,
-      "tier2_dd_pct": 0.25,
+      "tier2_dd_pct": 0.35,
       "tier2_mult": 0.45
     },
     "group_cap": {
@@ -260,16 +277,17 @@
       ]
     },
     "risk_sizing": {
-      "start_capital_usd": 200,
-      "dynamic_equity_risk_pct": 0.028,
+      "start_capital_usd": 500.0,
+      "dynamic_equity_risk_pct": 0.055,
       "leverage": 20,
       "min_margin_usd": 50,
-      "max_single_margin_frac": 0.15,
-      "max_margin_abs_usd": 600,
+      "max_single_margin_frac": 0.3,
+      "max_margin_abs_usd": 4000,
       "rm_clamp_min": 0.25,
       "rm_clamp_max": 2.2,
       "min_tp_rr": 1.5,
-      "setup_cooldown_min": 30
+      "setup_cooldown_min": 30,
+      "sizing_tier": "S3_FAST"
     }
   },
   "m10_exit_rules": {
@@ -468,5 +486,9 @@
       "n_trades": 31,
       "pf": 1.78
     }
-  }
+  },
+  "demo_activated_at_myt": "2026-12-25 09:15:00 MYT",
+  "updated_at_myt": "2026-12-25 10:55:50 MYT",
+  "sizing_tier_note": "User approved S3_FAST (5.5% risk, 30% max_single_margin_frac, $4000 max_margin_abs) on 2026-12-25 10:15 MYT; 5/5 OOS + 95.5% eToro weekly reconciliation.",
+  "starting_capital_usd": 500.0
 }

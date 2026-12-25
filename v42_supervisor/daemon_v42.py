@@ -75,20 +75,79 @@ def run_sub(script_name: str, extra_args: list[str] | None = None) -> int:
         return 1
 
 
-def seconds_until_next_10m(dt: datetime) -> float:
+def next_10m_boundary(dt: datetime) -> datetime:
+    """Next :00/:10/:20/:30/:40/:50 MYT boundary + 5s (wall-clock target)."""
     next_min = ((dt.minute // 10) + 1) * 10
-    target = dt.replace(minute=0, second=5, microsecond=0) + timedelta(minutes=next_min)
-    return max(5.0, (target - dt).total_seconds())
+    return dt.replace(minute=0, second=5, microsecond=0) + timedelta(minutes=next_min)
+
+
+def seconds_until_next_10m(dt: datetime) -> float:
+    return max(5.0, (next_10m_boundary(dt) - dt).total_seconds())
+
+
+def wait_until_wallclock(target: datetime, on_tick=None, tick_every_s: float = 60.0) -> None:
+    """Wait until wall-clock MYT time >= target.
+
+    ROOT-CAUSE FIX (2026-12-25): the previous loop accumulated the *requested* sleep
+    durations (`slept += step`). This box is periodically paused/forked by the host
+    (kernel log: "crng reseeded due to virtual machine fork"); while paused, neither
+    time.sleep() nor the monotonic clock advances, but the wall clock jumps forward on
+    resume. Counting requested seconds therefore made the daemon wake late by the total
+    paused duration (e.g. 10:30:08 -> next run 10:51:36, missing 10:40 and 10:50).
+    Re-checking datetime.now() on every short slice makes the daemon fire within ~2s of
+    the boundary after any pause, and also tolerates clock steps.
+    """
+    last_tick = time.time()
+    while RUNNING:
+        now = datetime.now(MYT)
+        remaining = (target - now).total_seconds()
+        if remaining <= 0:
+            return
+        time.sleep(min(2.0, remaining))
+        if on_tick is not None and time.time() - last_tick >= tick_every_s:
+            last_tick = time.time()
+            try:
+                on_tick()
+            except Exception as exc:  # never let a heartbeat write kill the daemon
+                log(f"heartbeat tick error: {exc}")
+
+
+LOCK_FILE = STATE_DIR / "daemon_v42.lock"
+_LOCK_FH = None
+
+
+def acquire_single_instance_lock() -> bool:
+    """flock-based guard so only one daemon_v42.py can run (released automatically on exit)."""
+    global _LOCK_FH
+    import fcntl
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    _LOCK_FH = open(LOCK_FILE, "a+")
+    try:
+        fcntl.flock(_LOCK_FH.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        return False
+    _LOCK_FH.seek(0)
+    _LOCK_FH.truncate()
+    _LOCK_FH.write(f"{os.getpid()}\n")
+    _LOCK_FH.flush()
+    return True
 
 
 def main() -> None:
+    if not acquire_single_instance_lock():
+        log(f"another daemon_v42.py instance holds {LOCK_FILE.name}; pid={os.getpid()} exiting to avoid duplicates.")
+        sys.exit(0)
     signal.signal(signal.SIGTERM, _handle_stop)
     signal.signal(signal.SIGINT, _handle_stop)
     cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
-    if cfg.get("live_enabled", False):
-        log("SAFETY GUARD: live_enabled=true is not permitted in monitor_only daemon; exiting.")
+    acct_mode = str(cfg.get("account_mode", "monitor_only")).strip().lower()
+    if acct_mode == "real":
+        log("HARD SAFETY GUARD: account_mode=='real' is STRICTLY FORBIDDEN in daemon_v42; exiting.")
         sys.exit(2)
-    log(f"daemon_v42 started | pid={os.getpid()} | version={cfg['strategy_version']} | mode={cfg['account_mode']} | live_enabled=false")
+    if cfg.get("live_enabled", False) and acct_mode != "demo":
+        log(f"SAFETY GUARD: live_enabled=true is only permitted when account_mode=='demo' (got {acct_mode!r}); exiting.")
+        sys.exit(2)
+    log(f"daemon_v42 started | pid={os.getpid()} | version={cfg['strategy_version']} | mode={acct_mode} | live_enabled={bool(cfg.get('live_enabled', False))}")
     write_heartbeat("starting")
     rc = run_sub("market_supervisor.py")
     write_heartbeat("running", {"last_market_rc": rc})
@@ -96,17 +155,19 @@ def main() -> None:
     ran_weekly_iso = ""
     ran_biweekly_iso = ""
     ran_monthly_ym = ""
+    last_extra: dict = {"last_market_rc": rc}
     while RUNNING:
-        dt = datetime.now(MYT)
-        sleep_s = seconds_until_next_10m(dt)
-        slept = 0.0
-        while RUNNING and slept < sleep_s:
-            step = min(2.0, sleep_s - slept)
-            time.sleep(step)
-            slept += step
+        target = next_10m_boundary(datetime.now(MYT))
+        wait_until_wallclock(
+            target,
+            on_tick=lambda: write_heartbeat("running", {**last_extra, "waiting_for_myt": target.strftime("%Y-%m-%d %H:%M:%S MYT")}),
+        )
         if not RUNNING:
             break
         now = datetime.now(MYT)
+        late_s = (now - target).total_seconds()
+        if late_s > 90:
+            log(f"cycle late by {late_s:.0f}s vs boundary {target.strftime('%H:%M:%S')} (running catch-up cycle now)")
         rc = run_sub("market_supervisor.py")
         extra = {"last_market_rc": rc}
         day_str = now.strftime("%Y-%m-%d")
@@ -126,6 +187,7 @@ def main() -> None:
             extra["last_monthly_rc"] = run_sub("self_audit_engine.py", ["--mode", "monthly"])
             ran_monthly_ym = ym_key
         write_heartbeat("running", extra)
+        last_extra = dict(extra)
     write_heartbeat("stopped")
     log("daemon_v42 stopped cleanly.")
 
