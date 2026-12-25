@@ -1,0 +1,31 @@
+name: v42-weekly-self-audit
+
+on:
+  schedule:
+    - cron: "30 0 * * 0"  # Sunday 08:30 MYT (UTC+8)
+  workflow_dispatch: {}
+
+concurrency:
+  group: v42-weekly-audit
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  weekly-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V4.2 Weekly Self-Audit
+        run: python v42_supervisor/self_audit_engine.py --mode weekly
+      - name: Commit weekly self-audit report if changed
+        run: |
+          git config user.name "kz-v42-bot"
+          git config user.email "kz-v42-bot@users.noreply.github.com"
+          git add v42_supervisor/reports/weekly/latest.md v42_supervisor/reports/weekly/latest.json v42_supervisor/config_history/
+          git diff --cached --quiet || (git commit -qm "v42: weekly self-audit report" && git push -q)

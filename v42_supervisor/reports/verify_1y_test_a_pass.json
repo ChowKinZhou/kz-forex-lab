@@ -1,0 +1,101 @@
+{
+  "approved": true,
+  "promotion_blocked": false,
+  "zero_lookahead": true,
+  "incumbent_name": "V4_HIGHWR_B4",
+  "candidate_name": "V4.2_HIGH_WIN_DAYS",
+  "failing_windows": [],
+  "reason": "ALL_5_WINDOWS_PASSED_REAL_1Y_REPLAY",
+  "checks": [
+    {
+      "window": "FULL_12M",
+      "passed": true,
+      "cand_end_eq": 9461.96,
+      "inc_end_eq": 9252.0,
+      "cand_net": 9261.96,
+      "inc_net": 9052.0,
+      "cand_dd_pct": 14.1,
+      "inc_dd_pct": 18.1,
+      "cand_pos_months": 13,
+      "cand_total_months": 13,
+      "cand_n_trades": 1940,
+      "inc_n_trades": 2213,
+      "subchecks": {
+        "beat_equity": true,
+        "dd_within_tol": true,
+        "min_profitable_months": true
+      }
+    },
+    {
+      "window": "OOS_3M",
+      "passed": true,
+      "cand_end_eq": 477.47,
+      "inc_end_eq": 416.37,
+      "cand_net": 277.47,
+      "inc_net": 216.37,
+      "cand_dd_pct": 18.3,
+      "inc_dd_pct": 25.6,
+      "cand_n_trades": 410,
+      "inc_n_trades": 479,
+      "min_n_required": 20,
+      "subchecks": {
+        "beat_net": true,
+        "min_sample_ok": true
+      }
+    },
+    {
+      "window": "OOS_1M",
+      "passed": true,
+      "cand_end_eq": 301.42,
+      "inc_end_eq": 277.08,
+      "cand_net": 101.42,
+      "inc_net": 77.08,
+      "cand_dd_pct": 15.5,
+      "inc_dd_pct": 30.4,
+      "cand_n_trades": 123,
+      "inc_n_trades": 141,
+      "min_n_required": 20,
+      "subchecks": {
+        "beat_net": true,
+        "min_sample_ok": true
+      }
+    },
+    {
+      "window": "OOS_2W",
+      "passed": true,
+      "cand_end_eq": 242.55,
+      "inc_end_eq": 229.95,
+      "cand_net": 42.55,
+      "inc_net": 29.95,
+      "cand_dd_pct": 16.5,
+      "inc_dd_pct": 27.4,
+      "cand_n_trades": 57,
+      "inc_n_trades": 57,
+      "min_n_required": 20,
+      "subchecks": {
+        "beat_net": true,
+        "min_sample_ok": true
+      }
+    },
+    {
+      "window": "OOS_1W",
+      "passed": true,
+      "cand_end_eq": 260.31,
+      "inc_end_eq": 231.41,
+      "cand_net": 60.31,
+      "inc_net": 31.41,
+      "cand_dd_pct": 4.1,
+      "inc_dd_pct": 19.5,
+      "cand_n_trades": 23,
+      "inc_n_trades": 24,
+      "min_n_required": 1,
+      "subchecks": {
+        "beat_net": true,
+        "min_sample_ok": true
+      }
+    }
+  ],
+  "config_modified": false,
+  "verified_at_myt": "2026-12-25 04:05:46 MYT",
+  "elapsed_sec": 4.19
+}

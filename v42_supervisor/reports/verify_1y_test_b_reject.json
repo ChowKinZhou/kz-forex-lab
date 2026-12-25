@@ -1,0 +1,107 @@
+{
+  "approved": false,
+  "promotion_blocked": false,
+  "zero_lookahead": true,
+  "incumbent_name": "V4.2_HIGH_WIN_DAYS",
+  "candidate_name": "V4_HIGHWR_B4",
+  "failing_windows": [
+    "FULL_12M",
+    "OOS_3M",
+    "OOS_1M",
+    "OOS_2W",
+    "OOS_1W"
+  ],
+  "reason": "REJECTED_FAILING_WINDOWS:['FULL_12M', 'OOS_3M', 'OOS_1M', 'OOS_2W', 'OOS_1W']",
+  "checks": [
+    {
+      "window": "FULL_12M",
+      "passed": false,
+      "cand_end_eq": 9252.0,
+      "inc_end_eq": 9461.96,
+      "cand_net": 9052.0,
+      "inc_net": 9261.96,
+      "cand_dd_pct": 18.1,
+      "inc_dd_pct": 14.1,
+      "cand_pos_months": 12,
+      "cand_total_months": 13,
+      "cand_n_trades": 2213,
+      "inc_n_trades": 1940,
+      "subchecks": {
+        "beat_equity": false,
+        "dd_within_tol": false,
+        "min_profitable_months": true
+      }
+    },
+    {
+      "window": "OOS_3M",
+      "passed": false,
+      "cand_end_eq": 416.37,
+      "inc_end_eq": 477.47,
+      "cand_net": 216.37,
+      "inc_net": 277.47,
+      "cand_dd_pct": 25.6,
+      "inc_dd_pct": 18.3,
+      "cand_n_trades": 479,
+      "inc_n_trades": 410,
+      "min_n_required": 20,
+      "subchecks": {
+        "beat_net": false,
+        "min_sample_ok": true
+      }
+    },
+    {
+      "window": "OOS_1M",
+      "passed": false,
+      "cand_end_eq": 277.08,
+      "inc_end_eq": 301.42,
+      "cand_net": 77.08,
+      "inc_net": 101.42,
+      "cand_dd_pct": 30.4,
+      "inc_dd_pct": 15.5,
+      "cand_n_trades": 141,
+      "inc_n_trades": 123,
+      "min_n_required": 20,
+      "subchecks": {
+        "beat_net": false,
+        "min_sample_ok": true
+      }
+    },
+    {
+      "window": "OOS_2W",
+      "passed": false,
+      "cand_end_eq": 229.95,
+      "inc_end_eq": 242.55,
+      "cand_net": 29.95,
+      "inc_net": 42.55,
+      "cand_dd_pct": 27.4,
+      "inc_dd_pct": 16.5,
+      "cand_n_trades": 57,
+      "inc_n_trades": 57,
+      "min_n_required": 20,
+      "subchecks": {
+        "beat_net": false,
+        "min_sample_ok": true
+      }
+    },
+    {
+      "window": "OOS_1W",
+      "passed": false,
+      "cand_end_eq": 231.41,
+      "inc_end_eq": 260.31,
+      "cand_net": 31.41,
+      "inc_net": 60.31,
+      "cand_dd_pct": 19.5,
+      "inc_dd_pct": 4.1,
+      "cand_n_trades": 24,
+      "inc_n_trades": 23,
+      "min_n_required": 1,
+      "subchecks": {
+        "beat_net": false,
+        "min_sample_ok": true
+      }
+    }
+  ],
+  "config_modified": false,
+  "verified_at_myt": "2026-12-25 04:05:50 MYT",
+  "elapsed_sec": 4.28
+}

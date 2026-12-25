@@ -1,0 +1,124 @@
+{
+  "mode": "weekly",
+  "strategy_version": "V4.2_HIGH_WIN_DAYS",
+  "live_enabled": false,
+  "account_mode": "monitor_only",
+  "generated_at_myt": "2026-12-25 04:05:55 MYT",
+  "strategy_changed": false,
+  "notify_sunday": false,
+  "config_snapshot": "config_v42_20261225_040555_fb844f9248d1.json",
+  "trade_audit": {
+    "total_closed": 0,
+    "net_pnl_usd": 0.0,
+    "win_rate_pct": null,
+    "avg_slippage_r": 0.0,
+    "port_h20_mean_r": null,
+    "port_h20_throttle_active": false,
+    "dd_pct": 0.0,
+    "dd_throttle_mult": 1.0,
+    "m10_audit": {
+      "triggered_count": 0,
+      "protected_count": 0,
+      "sold_early_count": 0,
+      "net_r_delta": 0.0
+    },
+    "demotion_candidates": [],
+    "losing_days_count": 0
+  },
+  "promotion_gate": {
+    "has_candidate": false,
+    "passed": false,
+    "promotion_blocked": false,
+    "local_1y_dataset_present": true,
+    "reason": "本期无待审新候选策略，维持 V4.2_HIGH_WIN_DAYS"
+  },
+  "capital_tier_status": "当前虚拟/参考净值 $200.00（$200-$800 起步档，继续锁定 V4.2_HIGH_WIN_DAYS）",
+  "market_snapshot_summary": {
+    "updated_at_myt": "2026-12-25 03:50:05 MYT",
+    "total_symbols": 10,
+    "open_symbols": 8,
+    "closed_or_holiday_symbols": 2,
+    "entry_permitted_symbols": 2,
+    "m10_active_symbols": 10
+  },
+  "incumbent_benchmarks": {
+    "FULL_12M": {
+      "end_eq": 9461.96,
+      "total_net": 9261.96,
+      "max_dd_pct": 14.1,
+      "wr": 54.8,
+      "n_trades": 1940,
+      "pf": 1.53,
+      "pos_days": 154,
+      "neg_days": 108,
+      "pos_weeks": 45,
+      "neg_weeks": 9,
+      "pos_months": 13,
+      "total_months": 13
+    },
+    "OOS_3M": {
+      "end_eq": 477.47,
+      "total_net": 277.47,
+      "max_dd_pct": 18.3,
+      "wr": 52.7,
+      "n_trades": 410,
+      "pf": 1.41,
+      "pos_days": 31,
+      "neg_days": 32,
+      "pos_weeks": 11,
+      "neg_weeks": 2
+    },
+    "OOS_1M": {
+      "end_eq": 301.42,
+      "total_net": 101.42,
+      "max_dd_pct": 15.5,
+      "wr": 52,
+      "n_trades": 123,
+      "pf": 1.58,
+      "pos_days": 10,
+      "neg_days": 12,
+      "pos_weeks": 5,
+      "neg_weeks": 0
+    },
+    "OOS_2W": {
+      "end_eq": 242.55,
+      "total_net": 42.55,
+      "max_dd_pct": 16.5,
+      "wr": 56.1,
+      "n_trades": 57,
+      "pf": 1.53,
+      "pos_days": 5,
+      "neg_days": 5,
+      "pos_weeks": 2,
+      "neg_weeks": 1
+    },
+    "OOS_1W": {
+      "end_eq": 260.31,
+      "total_net": 60.31,
+      "max_dd_pct": 4.1,
+      "wr": 69.6,
+      "n_trades": 23,
+      "pf": 3.79,
+      "pos_days": 4,
+      "neg_days": 1,
+      "pos_weeks": 2,
+      "neg_weeks": 0
+    },
+    "STRESS_NOV": {
+      "end_eq": 244.65,
+      "total_net": 44.65,
+      "max_dd_pct": 5.2,
+      "wr": 53.8,
+      "n_trades": 39,
+      "pf": 1.79
+    },
+    "STRESS_LW": {
+      "end_eq": 230.39,
+      "total_net": 30.39,
+      "max_dd_pct": 7.8,
+      "wr": 54.8,
+      "n_trades": 31,
+      "pf": 1.78
+    }
+  }
+}
