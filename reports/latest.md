@@ -1,4 +1,4 @@
-# KZ-GH review 2026-12-26 13:48 MYT (data to 2026-12-26 06:30 MYT)
+# KZ-GH review 2026-12-27 13:39 MYT (data to 2026-12-26 06:30 MYT)
 
 Rolling walk-forward (weekly re-selection on trailing data only), KZ time rules, 30-min cooldown, max loss 7 USD.
 
