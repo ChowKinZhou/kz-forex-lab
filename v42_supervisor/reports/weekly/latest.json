@@ -1,12 +1,12 @@
 {
   "mode": "weekly",
   "strategy_version": "V4.2_HIGH_WIN_DAYS",
-  "live_enabled": false,
-  "account_mode": "monitor_only",
-  "generated_at_myt": "2026-12-25 04:05:55 MYT",
+  "live_enabled": true,
+  "account_mode": "demo",
+  "generated_at_myt": "2026-12-27 14:18:07 MYT",
   "strategy_changed": false,
   "notify_sunday": false,
-  "config_snapshot": "config_v42_20261225_040555_fb844f9248d1.json",
+  "config_snapshot": "config_v42_20261227_141807_07bcbc723057.json",
   "trade_audit": {
     "total_closed": 0,
     "net_pnl_usd": 0.0,
@@ -28,18 +28,18 @@
   "promotion_gate": {
     "has_candidate": false,
     "passed": false,
-    "promotion_blocked": false,
-    "local_1y_dataset_present": true,
-    "reason": "本期无待审新候选策略，维持 V4.2_HIGH_WIN_DAYS"
+    "promotion_blocked": true,
+    "local_1y_dataset_present": false,
+    "reason": "local_1y_backtest_required (云端环境无本地1年M5数据，禁止自动上线任何策略改动)"
   },
-  "capital_tier_status": "当前虚拟/参考净值 $200.00（$200-$800 起步档，继续锁定 V4.2_HIGH_WIN_DAYS）",
+  "capital_tier_status": "当前虚拟/参考净值 $500.00（$200-$800 起步档，继续锁定 V4.2_HIGH_WIN_DAYS）",
   "market_snapshot_summary": {
-    "updated_at_myt": "2026-12-25 03:50:05 MYT",
+    "updated_at_myt": "2026-12-26 09:29:38 MYT",
     "total_symbols": 10,
-    "open_symbols": 8,
-    "closed_or_holiday_symbols": 2,
-    "entry_permitted_symbols": 2,
-    "m10_active_symbols": 10
+    "open_symbols": 0,
+    "closed_or_holiday_symbols": 10,
+    "entry_permitted_symbols": 0,
+    "m10_active_symbols": 5
   },
   "incumbent_benchmarks": {
     "FULL_12M": {
