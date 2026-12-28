@@ -1,12 +1,14 @@
-# KZ-GH review 2026-12-27 13:39 MYT (data to 2026-12-26 06:30 MYT)
+# KZ-GH review 2026-12-28 14:18 MYT (data to 2026-12-28 14:15 MYT)
 
 Rolling walk-forward (weekly re-selection on trailing data only), KZ time rules, 30-min cooldown, max loss 7 USD.
 
 | variant | trades | /day | WR | PF | avgR | net USD | maxDD USD |
 |---|---|---|---|---|---|---|---|
-| 3M | 328 | 5.0 | 48.2% | 1.42 | +0.170 | +109.99 | 27.10 |
-| 1M | 132 | 6.0 | 43.2% | 1.25 | +0.077 | +26.63 | 24.60 |
-| 2W | 47 | 4.7 | 42.6% | 0.88 | +0.026 | -4.54 | 15.14 |
-| 1W | 14 | 2.8 | 50.0% | 1.0 | +0.250 | -0.03 | 5.97 |
+| 3M | 323 | 5.0 | 47.7% | 1.38 | +0.157 | +99.89 | 27.10 |
+| 1M | 127 | 6.3 | 41.7% | 1.16 | +0.041 | +16.78 | 24.60 |
+| 2W | 44 | 4.4 | 43.2% | 0.88 | +0.063 | -4.21 | 15.14 |
+| 1W | 13 | 2.6 | 46.2% | 0.92 | +0.154 | -1.03 | 5.97 |
 
 Drift flags: 2W PF 0.88 < 1.1
+
+Re-selected 6 cells for the coming week (config/cells.json).
