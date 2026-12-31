@@ -2,10 +2,10 @@
   "strategy_version": "V4.2_HIGH_WIN_DAYS",
   "live_enabled": true,
   "account_mode": "demo",
-  "updated_at_myt": "2026-12-31 19:58:00 MYT",
-  "updated_at_utc": "2026-12-31T11:58:00Z",
-  "session_id": 2,
-  "session_label": "欧盘核心 (14-20 MYT)",
+  "updated_at_myt": "2027-01-01 03:44:38 MYT",
+  "updated_at_utc": "2026-12-31T19:44:38Z",
+  "session_id": 0,
+  "session_label": "午夜/亚盘 (00-08 MYT)",
   "news_blackout_active": false,
   "news_events": [
     {
@@ -14,7 +14,7 @@
       "type": "NFP",
       "title": "US Non-Farm Payrolls (Dec)",
       "myt_time": "2027-01-08 21:30 MYT",
-      "delta_min": -11612.0
+      "delta_min": -11145.4
     },
     {
       "id": "US_CPI_20270113",
@@ -22,7 +22,7 @@
       "type": "CPI",
       "title": "US CPI Inflation (Dec)",
       "myt_time": "2027-01-13 21:30 MYT",
-      "delta_min": -18812.0
+      "delta_min": -18345.4
     },
     {
       "id": "UK_CPI_20270120",
@@ -30,7 +30,7 @@
       "type": "CPI",
       "title": "UK CPI Inflation (Dec)",
       "myt_time": "2027-01-20 15:00 MYT",
-      "delta_min": -28502.0
+      "delta_min": -28035.4
     }
   ],
   "active_strategies": [
@@ -57,8 +57,8 @@
     "total_symbols": 10,
     "open_symbols": 9,
     "closed_or_holiday_symbols": 1,
-    "entry_permitted_symbols": 6,
-    "m10_active_symbols": 1
+    "entry_permitted_symbols": 2,
+    "m10_active_symbols": 10
   },
   "symbols": [
     {
@@ -69,39 +69,37 @@
       "subgroup": "USD_FX",
       "status": "OPEN",
       "market_open": true,
-      "last_price": 1.05887,
-      "last_bar_myt": "2026-12-31 19:45 MYT",
-      "stale_hours": 0.22,
+      "last_price": 1.05452,
+      "last_bar_myt": "2027-01-01 03:30 MYT",
+      "stale_hours": 0.24,
       "indicators": {
         "d1_dir": "DN",
         "h4_dir": "DN",
         "h1_dir": "DN",
-        "h4_adx": 26.79,
-        "h1_adx": 31.83,
-        "h1_atrp": 96.0,
-        "h1_chop": 45.16,
-        "m15_er": 0.169,
+        "h4_adx": 28.66,
+        "h1_adx": 37.53,
+        "h1_atrp": 98.0,
+        "h1_chop": 42.46,
+        "m15_er": 0.459,
         "treg": 2,
         "vreg": 3
       },
       "anatomy": "高波强单边趋势",
-      "macro_strong": false,
-      "session_id": 2,
-      "session_label": "欧盘核心 (14-20 MYT)",
-      "base_route_mult": 1.5,
-      "effective_mult_preview": 1.5,
-      "allowed_families": [
-        "BREAKOUT",
-        "MEAN_REV",
-        "TREND_PB"
-      ],
-      "m10_range_trail_active": false,
-      "m10_mode": "趋势放手(原定SL/TP)",
+      "macro_strong": true,
+      "session_id": 0,
+      "session_label": "午夜/亚盘 (00-08 MYT)",
+      "base_route_mult": 0.0,
+      "effective_mult_preview": 0.0,
+      "allowed_families": [],
+      "m10_range_trail_active": true,
+      "m10_mode": "M10震荡移动止盈(BE+0.75R/Trail+0.85R-0.60R)",
       "broker_close_active": false,
       "news_blackout_active": false,
-      "entry_permitted_now": true,
+      "entry_permitted_now": false,
       "block_reason": "",
-      "v42_notes": []
+      "v42_notes": [
+        "午夜强趋势禁用M15_WIDE_MR_BB"
+      ]
     },
     {
       "symbol": "GBPUSD",
@@ -111,40 +109,36 @@
       "subgroup": "USD_FX",
       "status": "OPEN",
       "market_open": true,
-      "last_price": 1.27071,
-      "last_bar_myt": "2026-12-31 19:45 MYT",
-      "stale_hours": 0.22,
+      "last_price": 1.26715,
+      "last_bar_myt": "2027-01-01 03:30 MYT",
+      "stale_hours": 0.24,
       "indicators": {
         "d1_dir": "DN",
         "h4_dir": "DN",
-        "h1_dir": "FLAT",
-        "h4_adx": 18.26,
-        "h1_adx": 26.13,
-        "h1_atrp": 85.5,
-        "h1_chop": 40.69,
-        "m15_er": 0.264,
+        "h1_dir": "DN",
+        "h4_adx": 17.98,
+        "h1_adx": 31.72,
+        "h1_atrp": 95.0,
+        "h1_chop": 51.86,
+        "m15_er": 0.425,
         "treg": 2,
         "vreg": 3
       },
       "anatomy": "高波强单边趋势",
       "macro_strong": false,
-      "session_id": 2,
-      "session_label": "欧盘核心 (14-20 MYT)",
-      "base_route_mult": 1.5,
-      "effective_mult_preview": 1.5,
-      "allowed_families": [
-        "BREAKOUT",
-        "MEAN_REV",
-        "TREND_PB"
-      ],
-      "m10_range_trail_active": false,
-      "m10_mode": "趋势放手(原定SL/TP)",
+      "session_id": 0,
+      "session_label": "午夜/亚盘 (00-08 MYT)",
+      "base_route_mult": 0.0,
+      "effective_mult_preview": 0.0,
+      "allowed_families": [],
+      "m10_range_trail_active": true,
+      "m10_mode": "M10震荡移动止盈(BE+0.75R/Trail+0.85R-0.60R)",
       "broker_close_active": false,
       "news_blackout_active": false,
-      "entry_permitted_now": true,
+      "entry_permitted_now": false,
       "block_reason": "",
       "v42_notes": [
-        "H4/H1错配:MEAN_REV缩至0.45x"
+        "午夜强趋势禁用M15_WIDE_MR_BB"
       ]
     },
     {
@@ -155,39 +149,37 @@
       "subgroup": "USD_FX",
       "status": "OPEN",
       "market_open": true,
-      "last_price": 0.53416,
-      "last_bar_myt": "2026-12-31 19:45 MYT",
-      "stale_hours": 0.22,
+      "last_price": 0.53214,
+      "last_bar_myt": "2027-01-01 03:30 MYT",
+      "stale_hours": 0.24,
       "indicators": {
         "d1_dir": "DN",
         "h4_dir": "DN",
         "h1_dir": "DN",
-        "h4_adx": 21.6,
-        "h1_adx": 31.0,
-        "h1_atrp": 98.0,
-        "h1_chop": 49.66,
-        "m15_er": 0.293,
+        "h4_adx": 25.36,
+        "h1_adx": 31.85,
+        "h1_atrp": 92.0,
+        "h1_chop": 53.05,
+        "m15_er": 0.617,
         "treg": 2,
         "vreg": 3
       },
       "anatomy": "高波强单边趋势",
       "macro_strong": false,
-      "session_id": 2,
-      "session_label": "欧盘核心 (14-20 MYT)",
-      "base_route_mult": 1.5,
-      "effective_mult_preview": 1.5,
-      "allowed_families": [
-        "BREAKOUT",
-        "MEAN_REV",
-        "TREND_PB"
-      ],
-      "m10_range_trail_active": false,
-      "m10_mode": "趋势放手(原定SL/TP)",
+      "session_id": 0,
+      "session_label": "午夜/亚盘 (00-08 MYT)",
+      "base_route_mult": 0.0,
+      "effective_mult_preview": 0.0,
+      "allowed_families": [],
+      "m10_range_trail_active": true,
+      "m10_mode": "M10震荡移动止盈(BE+0.75R/Trail+0.85R-0.60R)",
       "broker_close_active": false,
       "news_blackout_active": false,
-      "entry_permitted_now": true,
+      "entry_permitted_now": false,
       "block_reason": "",
-      "v42_notes": []
+      "v42_notes": [
+        "午夜强趋势禁用M15_WIDE_MR_BB"
+      ]
     },
     {
       "symbol": "USDCAD",
@@ -197,31 +189,29 @@
       "subgroup": "USD_FX",
       "status": "OPEN",
       "market_open": true,
-      "last_price": 1.44282,
-      "last_bar_myt": "2026-12-31 19:45 MYT",
-      "stale_hours": 0.22,
+      "last_price": 1.44641,
+      "last_bar_myt": "2027-01-01 03:30 MYT",
+      "stale_hours": 0.24,
       "indicators": {
         "d1_dir": "UP",
         "h4_dir": "UP",
         "h1_dir": "UP",
-        "h4_adx": 17.65,
-        "h1_adx": 19.49,
-        "h1_atrp": 90.5,
-        "h1_chop": 64.93,
-        "m15_er": 0.064,
-        "treg": 0,
+        "h4_adx": 18.54,
+        "h1_adx": 25.45,
+        "h1_atrp": 98.5,
+        "h1_chop": 57.99,
+        "m15_er": 0.438,
+        "treg": 1,
         "vreg": 3
       },
-      "anatomy": "高波剧烈锯齿震荡",
+      "anatomy": "过渡结构盘",
       "macro_strong": false,
-      "session_id": 2,
-      "session_label": "欧盘核心 (14-20 MYT)",
-      "base_route_mult": 1.25,
-      "effective_mult_preview": 1.25,
+      "session_id": 0,
+      "session_label": "午夜/亚盘 (00-08 MYT)",
+      "base_route_mult": 0.85,
+      "effective_mult_preview": 0.51,
       "allowed_families": [
-        "BREAKOUT",
-        "MEAN_REV",
-        "TREND_PB"
+        "MEAN_REV(M15_WIDE_MR_BB)"
       ],
       "m10_range_trail_active": true,
       "m10_mode": "M10震荡移动止盈(BE+0.75R/Trail+0.85R-0.60R)",
@@ -229,7 +219,9 @@
       "news_blackout_active": false,
       "entry_permitted_now": true,
       "block_reason": "",
-      "v42_notes": []
+      "v42_notes": [
+        "午夜档MidTrim=0.60x(逆H4拦截)"
+      ]
     },
     {
       "symbol": "USDCHF",
@@ -239,39 +231,37 @@
       "subgroup": "USD_FX",
       "status": "OPEN",
       "market_open": true,
-      "last_price": 0.87089,
-      "last_bar_myt": "2026-12-31 19:45 MYT",
-      "stale_hours": 0.22,
+      "last_price": 0.87444,
+      "last_bar_myt": "2027-01-01 03:30 MYT",
+      "stale_hours": 0.24,
       "indicators": {
         "d1_dir": "UP",
         "h4_dir": "UP",
         "h1_dir": "UP",
-        "h4_adx": 17.57,
-        "h1_adx": 21.49,
-        "h1_atrp": 79.0,
-        "h1_chop": 39.04,
-        "m15_er": 0.303,
-        "treg": 1,
-        "vreg": 2
+        "h4_adx": 19.55,
+        "h1_adx": 28.93,
+        "h1_atrp": 98.0,
+        "h1_chop": 53.77,
+        "m15_er": 0.389,
+        "treg": 2,
+        "vreg": 3
       },
-      "anatomy": "过渡结构盘",
+      "anatomy": "高波强单边趋势",
       "macro_strong": false,
-      "session_id": 2,
-      "session_label": "欧盘核心 (14-20 MYT)",
-      "base_route_mult": 1.25,
-      "effective_mult_preview": 1.25,
-      "allowed_families": [
-        "BREAKOUT",
-        "MEAN_REV",
-        "TREND_PB"
-      ],
-      "m10_range_trail_active": false,
-      "m10_mode": "趋势放手(原定SL/TP)",
+      "session_id": 0,
+      "session_label": "午夜/亚盘 (00-08 MYT)",
+      "base_route_mult": 0.0,
+      "effective_mult_preview": 0.0,
+      "allowed_families": [],
+      "m10_range_trail_active": true,
+      "m10_mode": "M10震荡移动止盈(BE+0.75R/Trail+0.85R-0.60R)",
       "broker_close_active": false,
       "news_blackout_active": false,
-      "entry_permitted_now": true,
+      "entry_permitted_now": false,
       "block_reason": "",
-      "v42_notes": []
+      "v42_notes": [
+        "午夜强趋势禁用M15_WIDE_MR_BB"
+      ]
     },
     {
       "symbol": "GOLD",
@@ -281,41 +271,38 @@
       "subgroup": "GOLD",
       "status": "OPEN",
       "market_open": true,
-      "last_price": 3563.6,
-      "last_bar_myt": "2026-12-31 19:00 MYT",
-      "stale_hours": 0.97,
+      "last_price": 3590.3,
+      "last_bar_myt": "2027-01-01 03:00 MYT",
+      "stale_hours": 0.74,
       "indicators": {
         "d1_dir": "DN",
-        "h4_dir": "DN",
-        "h1_dir": "FLAT",
-        "h4_adx": 28.76,
-        "h1_adx": 20.84,
-        "h1_atrp": 74.5,
-        "h1_chop": 42.4,
+        "h4_dir": "FLAT",
+        "h1_dir": "UP",
+        "h4_adx": 24.87,
+        "h1_adx": 23.55,
+        "h1_atrp": 79.0,
+        "h1_chop": 56.99,
         "m15_er": 0.3,
         "treg": 1,
         "vreg": 2
       },
       "anatomy": "过渡结构盘",
-      "macro_strong": true,
-      "session_id": 2,
-      "session_label": "欧盘核心 (14-20 MYT)",
-      "base_route_mult": 1.25,
-      "effective_mult_preview": 1.25,
+      "macro_strong": false,
+      "session_id": 0,
+      "session_label": "午夜/亚盘 (00-08 MYT)",
+      "base_route_mult": 0.85,
+      "effective_mult_preview": 0.51,
       "allowed_families": [
-        "BREAKOUT",
-        "MEAN_REV",
-        "TREND_PB"
+        "MEAN_REV(M15_WIDE_MR_BB)"
       ],
-      "m10_range_trail_active": false,
-      "m10_mode": "趋势放手(原定SL/TP)",
+      "m10_range_trail_active": true,
+      "m10_mode": "M10震荡移动止盈(BE+0.75R/Trail+0.85R-0.60R)",
       "broker_close_active": false,
       "news_blackout_active": false,
       "entry_permitted_now": true,
       "block_reason": "",
       "v42_notes": [
-        "SurgMacro启动:逆D1的BREAKOUT拦截,顺D1的MEAN_REV缩至0.50x",
-        "H4/H1错配:MEAN_REV缩至0.45x"
+        "午夜档MidTrim=0.60x(逆H4拦截)"
       ]
     },
     {
@@ -326,36 +313,36 @@
       "subgroup": "US_IDX",
       "status": "OPEN",
       "market_open": true,
-      "last_price": 7364.25,
-      "last_bar_myt": "2026-12-31 19:00 MYT",
-      "stale_hours": 0.97,
+      "last_price": 7295.5,
+      "last_bar_myt": "2027-01-01 03:00 MYT",
+      "stale_hours": 0.74,
       "indicators": {
         "d1_dir": "FLAT",
         "h4_dir": "FLAT",
         "h1_dir": "DN",
-        "h4_adx": 27.64,
-        "h1_adx": 43.18,
-        "h1_atrp": 16.5,
-        "h1_chop": 41.18,
+        "h4_adx": 32.64,
+        "h1_adx": 55.41,
+        "h1_atrp": 75.5,
+        "h1_chop": 37.44,
         "m15_er": 0.3,
         "treg": 2,
-        "vreg": 0
+        "vreg": 2
       },
-      "anatomy": "温和单边趋势",
-      "macro_strong": false,
-      "session_id": 2,
-      "session_label": "欧盘核心 (14-20 MYT)",
+      "anatomy": "高波强单边趋势",
+      "macro_strong": true,
+      "session_id": 0,
+      "session_label": "午夜/亚盘 (00-08 MYT)",
       "base_route_mult": 0.0,
       "effective_mult_preview": 0.0,
       "allowed_families": [],
-      "m10_range_trail_active": false,
-      "m10_mode": "趋势放手(原定SL/TP)",
+      "m10_range_trail_active": true,
+      "m10_mode": "M10震荡移动止盈(BE+0.75R/Trail+0.85R-0.60R)",
       "broker_close_active": false,
       "news_blackout_active": false,
       "entry_permitted_now": false,
       "block_reason": "",
       "v42_notes": [
-        "低波/非优势时段base_mult=0(暂不开仓)"
+        "午夜强趋势禁用M15_WIDE_MR_BB"
       ]
     },
     {
@@ -366,36 +353,36 @@
       "subgroup": "US_IDX",
       "status": "OPEN",
       "market_open": true,
-      "last_price": 27711.0,
-      "last_bar_myt": "2026-12-31 19:00 MYT",
-      "stale_hours": 0.97,
+      "last_price": 27384.25,
+      "last_bar_myt": "2027-01-01 03:00 MYT",
+      "stale_hours": 0.74,
       "indicators": {
         "d1_dir": "FLAT",
         "h4_dir": "FLAT",
         "h1_dir": "DN",
-        "h4_adx": 18.49,
-        "h1_adx": 24.6,
-        "h1_atrp": 6.5,
-        "h1_chop": 48.15,
+        "h4_adx": 22.89,
+        "h1_adx": 30.98,
+        "h1_atrp": 55.5,
+        "h1_chop": 40.27,
         "m15_er": 0.3,
-        "treg": 1,
-        "vreg": 0
+        "treg": 2,
+        "vreg": 1
       },
-      "anatomy": "低波死水盘",
+      "anatomy": "温和单边趋势",
       "macro_strong": false,
-      "session_id": 2,
-      "session_label": "欧盘核心 (14-20 MYT)",
+      "session_id": 0,
+      "session_label": "午夜/亚盘 (00-08 MYT)",
       "base_route_mult": 0.0,
       "effective_mult_preview": 0.0,
       "allowed_families": [],
-      "m10_range_trail_active": false,
-      "m10_mode": "趋势放手(原定SL/TP)",
+      "m10_range_trail_active": true,
+      "m10_mode": "M10震荡移动止盈(BE+0.75R/Trail+0.85R-0.60R)",
       "broker_close_active": false,
       "news_blackout_active": false,
       "entry_permitted_now": false,
       "block_reason": "",
       "v42_notes": [
-        "低波/非优势时段base_mult=0(暂不开仓)"
+        "午夜强趋势禁用M15_WIDE_MR_BB"
       ]
     },
     {
@@ -406,36 +393,36 @@
       "subgroup": "EU_IDX",
       "status": "OPEN",
       "market_open": true,
-      "last_price": 8358.47,
-      "last_bar_myt": "2026-12-31 19:30 MYT",
-      "stale_hours": 0.47,
+      "last_price": 8377.92,
+      "last_bar_myt": "2027-01-01 00:15 MYT",
+      "stale_hours": 3.49,
       "indicators": {
         "d1_dir": "UP",
         "h4_dir": "UP",
         "h1_dir": "FLAT",
-        "h4_adx": 36.34,
-        "h1_adx": 36.79,
-        "h1_atrp": 12.0,
-        "h1_chop": 32.88,
-        "m15_er": 0.087,
+        "h4_adx": 33.4,
+        "h1_adx": 27.77,
+        "h1_atrp": 0.5,
+        "h1_chop": 26.43,
+        "m15_er": 1.0,
         "treg": 2,
         "vreg": 0
       },
       "anatomy": "温和单边趋势",
       "macro_strong": false,
-      "session_id": 2,
-      "session_label": "欧盘核心 (14-20 MYT)",
+      "session_id": 0,
+      "session_label": "午夜/亚盘 (00-08 MYT)",
       "base_route_mult": 0.0,
       "effective_mult_preview": 0.0,
       "allowed_families": [],
-      "m10_range_trail_active": false,
-      "m10_mode": "趋势放手(原定SL/TP)",
+      "m10_range_trail_active": true,
+      "m10_mode": "M10震荡移动止盈(BE+0.75R/Trail+0.85R-0.60R)",
       "broker_close_active": false,
       "news_blackout_active": false,
       "entry_permitted_now": false,
       "block_reason": "",
       "v42_notes": [
-        "低波/非优势时段base_mult=0(暂不开仓)"
+        "午夜强趋势禁用M15_WIDE_MR_BB"
       ]
     },
     {
@@ -448,7 +435,7 @@
       "market_open": false,
       "last_price": 26585.06,
       "last_bar_myt": "2026-12-31 00:15 MYT",
-      "stale_hours": 19.72,
+      "stale_hours": 27.49,
       "indicators": {
         "d1_dir": "UP",
         "h4_dir": "UP",
@@ -463,19 +450,19 @@
       },
       "anatomy": "休市/节假日静态快照",
       "macro_strong": false,
-      "session_id": 2,
-      "session_label": "欧盘核心 (14-20 MYT)",
+      "session_id": 0,
+      "session_label": "午夜/亚盘 (00-08 MYT)",
       "base_route_mult": 0.0,
       "effective_mult_preview": 0.0,
       "allowed_families": [],
-      "m10_range_trail_active": false,
-      "m10_mode": "趋势放手(原定SL/TP)",
+      "m10_range_trail_active": true,
+      "m10_mode": "M10震荡移动止盈(BE+0.75R/Trail+0.85R-0.60R)",
       "broker_close_active": false,
       "news_blackout_active": false,
       "entry_permitted_now": false,
-      "block_reason": "行情静止19.7h(节假日/休市)",
+      "block_reason": "行情静止27.5h(节假日/休市)",
       "v42_notes": [
-        "低波/非优势时段base_mult=0(暂不开仓)"
+        "午夜强趋势禁用M15_WIDE_MR_BB"
       ]
     }
   ]
